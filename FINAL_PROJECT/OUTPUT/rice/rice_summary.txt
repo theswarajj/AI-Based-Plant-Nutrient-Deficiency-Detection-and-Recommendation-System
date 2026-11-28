@@ -1,0 +1,22 @@
+Rice Prediction Summary (EffNetV2-S (Single Model) • 384×384)
+================================================================
+Total images processed: 1
+================================================================
+
+Crop:  Rice (EffNetV2-S (Single Model) • 384×384)
+Image: IMG_3785.JPG
+Prediction ranking:
+  Potassium                86.6%
+  Phosphorus               12.5%
+  Nitrogen                 0.9%
+
+>> Predicted class: Potassium  (confidence: 86.6%)
+   Model agreement: 1 of 1 model(s) | Focus: Diffuse (Central, 49.8% area)
+   Note: No 'Healthy' class in dataset — always predicts a deficiency.
+No warning — this prediction looks reliable.
+
+Recommendation (Potassium):
+  Region: Leaf tips and margins of older leaves
+  Action: Apply MOP (KCl) at 40-60 kg K₂O/ha. Split: 50 % basal + 50 % at panicle initiation.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\FINAL_PROJECT\OUTPUT\rice\IMG_3785_dashboard.png
+Processed in 3.72s

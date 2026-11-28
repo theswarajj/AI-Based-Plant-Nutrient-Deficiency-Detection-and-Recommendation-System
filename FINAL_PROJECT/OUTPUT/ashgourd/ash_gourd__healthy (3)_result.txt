@@ -1,0 +1,22 @@
+Crop:  Ash Gourd (EffNetV2-S (Single Model) • 384×384)
+Image: ash_gourd__healthy (3).JPG
+Prediction ranking:
+  Healthy                36.5%
+  Nitrogen               31.1%
+  Nitrogen_Potassium     16.8%
+  Potassium              5.9%
+  Potassium_Magnesium    4.8%
+  Powdery_Mildew         2.8%
+  Nitrogen_Magnesium     2.1%
+
+>> Predicted class: Healthy  (confidence: 36.5%, severity: MODERATE)
+   Model agreement: 1 of 1 model(s) | Focus: Regional (Central, 27.5% area)
+   -> Nitrogen Risk: 50%
+   -> Potassium Risk: 27%
+[WARNING] LOW CONFIDENCE (36.5%). Runner-up is 'Nitrogen' (31.1%) — retake photo with clearer lighting or verify manually.
+
+Recommendation (Healthy):
+  Region: Entire leaf
+  Action: Continue current fertilisation schedule. Monitor regularly.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\ashgourd\ash_gourd__healthy (3)_dashboard.png
+Processed in 3.56s

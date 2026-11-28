@@ -1,0 +1,240 @@
+@import 'tailwindcss';
+@import './design/tokens.css';
+@import './design/typography.css';
+
+@theme {
+  --color-paper: #ffffff;
+  --color-mist: #f5f9f6;
+  --color-line: #e3ece6;
+  --color-ink: #10281c;
+  --color-muted: #51645a;
+
+  --color-leaf-50: #eef7f1;
+  --color-leaf-200: #b3ddc2;
+  --color-leaf-400: #4fab76;
+  --color-leaf-500: #2c9060;
+  --color-leaf-600: #1b7a4c;
+  --color-leaf-700: #15613c;
+  --color-leaf-900: #0a3322;
+
+  --color-marigold: #e3a008;
+  --color-marigold-50: #fff6dc;
+  --color-marigold-ink: #7a4b00;
+
+  --color-danger: #b42318;
+  --color-danger-50: #fef3f2;
+
+  --color-nutrient-n: #2a6fdb;
+  --color-nutrient-p: #c2620f;
+  --color-nutrient-k: #7c4ddb;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+
+  --radius-chip: 999px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-panel: 28px;
+
+  --shadow-floating: 0 12px 32px -12px rgb(16 40 28 / 0.18);
+  --shadow-plate: 0 24px 48px -20px rgb(16 40 28 / 0.14);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--line);
+  }
+
+  html,
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    min-width: 1120px;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--leaf-600);
+    outline-offset: 2px;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    transition:
+      border-color var(--t-quick) var(--ease-out),
+      box-shadow var(--t-quick) var(--ease-out),
+      background-color var(--t-quick) var(--ease-out);
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--leaf-600);
+    box-shadow: 0 0 0 3px rgb(27 122 76 / 0.13);
+  }
+}
+
+/* Signature multi-layer botanical surface elevation */
+.harita-surface {
+  box-shadow:
+    0 1px 2px rgb(16 40 28 / 0.04),
+    0 12px 28px -18px rgb(16 40 28 / 0.14);
+}
+
+.harita-surface-hover {
+  transition:
+    transform var(--t-quick) var(--ease-out),
+    border-color var(--t-quick) var(--ease-out),
+    box-shadow var(--t-quick) var(--ease-out);
+}
+
+.harita-surface-hover:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 12px -4px rgb(27 122 76 / 0.12),
+    0 18px 34px -18px rgb(16 40 28 / 0.18);
+}
+
+/* Botanical leaf-vein hairline background signature */
+.bg-vein-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgb(27 122 76 / 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Marquee drift for the 8-crop botanical strip */
+@keyframes marquee-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-drift 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Soft horizontal fade mask for drifting marquee bars */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+/* Slow ambient botanical halo pulse */
+@keyframes halo-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(-50%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translate(-50%, 0) scale(1.06);
+  }
+}
+
+.animate-halo {
+  animation: halo-pulse 9s ease-in-out infinite;
+}
+
+/* Diagonal specular sheen sweep on hover */
+.hover-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hover-sheen:hover::after {
+  transform: translateX(340%) skewX(-18deg);
+}
+
+/* Slow ambient core pulse for Fertileaf AI emblem & badges */
+@keyframes fertileaf-core {
+  0%,
+  100% {
+    filter: drop-shadow(0 4px 12px rgba(27, 122, 76, 0.25));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 6px 18px rgba(45, 212, 191, 0.38));
+    transform: scale(1.03);
+  }
+}
+
+.animate-fertileaf-emblem {
+  animation: fertileaf-core 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-halo,
+  .animate-fertileaf-emblem {
+    animation: none !important;
+  }
+  .hover-sheen::after {
+    display: none;
+  }
+}
+
+/* Custom crisp desktop scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--mist);
+}
+::-webkit-scrollbar-thumb {
+  background: #c5d6cc;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--leaf-500);
+}

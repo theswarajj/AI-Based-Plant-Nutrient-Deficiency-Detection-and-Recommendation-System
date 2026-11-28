@@ -1,0 +1,19 @@
+Crop:  Eggplant (EffNetV2-S (5-Fold CV) • 384×384)
+Image: eggplant__JAS (2).JPG
+Prediction ranking:
+  Potassium              82.9%
+  Healthy                7.0%
+  Nitrogen               5.9%
+  Nitrogen_Potassium     4.2%
+
+>> Predicted class: Potassium  (confidence: 82.9%, severity: HIGH)
+   Model agreement: 5 of 5 model(s) | Focus: Regional (Left, 16.4% area)
+   -> Nitrogen Risk: 10%
+   -> Potassium Risk: 87%
+No warning — this prediction looks reliable.
+
+Recommendation (Potassium):
+  Region: Older leaf margins and interveinal edges
+  Action: Apply muriate of potash (KCl) or potassium sulfate (K₂SO₄) at 10-15 g/plant.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\eggplant\eggplant__JAS (2)_dashboard.png
+Processed in 7.83s

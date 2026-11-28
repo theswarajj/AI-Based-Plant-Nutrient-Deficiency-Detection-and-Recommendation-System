@@ -1,0 +1,23 @@
+Crop:  Coffee (convnext_small (5-Fold CV) • 384×512)
+Image: Ca (3).jpg
+Prediction ranking:
+  calcium-Ca             91.1%
+  phosphorus-P           1.4%
+  boron-B                1.2%
+  nitrogen-N             1.2%
+  potasium-K             1.2%
+  iron-Fe                1.1%
+  manganese-Mn           1.0%
+  magnesium-Mg           1.0%
+  more-deficiencies      0.8%
+
+>> Predicted class: calcium-Ca  (confidence: 91.1%, severity: HIGH)
+   Model agreement: 5 of 5 model(s) | Focus: Focused (Left, 8.9% area)
+   Note: Predicts across 9 deficiency classes (including 'more-deficiencies'); no 'Healthy' class.
+No warning — this prediction looks reliable.
+
+Recommendation (calcium-Ca):
+  Region: Young leaves and margins
+  Action: Apply agricultural lime or gypsum (CaSO₄) based on soil pH, or 0.5 % calcium nitrate foliar spray.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\coffee\Ca (3)_dashboard.png
+Processed in 13.22s

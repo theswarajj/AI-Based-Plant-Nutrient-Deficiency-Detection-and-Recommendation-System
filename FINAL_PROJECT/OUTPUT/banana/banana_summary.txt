@@ -1,0 +1,96 @@
+Banana Prediction Summary (EffNetV2-S (Single Model) • 384×384)
+================================================================
+Total images processed: 4
+================================================================
+
+Crop:  Banana (EffNetV2-S (Single Model) • 384×384)
+Image: b_2.jpg
+Prediction ranking:
+  Boron                  97.7%
+  Potassium              1.6%
+  Zinc                   0.4%
+  Magnesium              0.1%
+  Healthy                0.1%
+  Iron                   0.1%
+  Calcium                0.0%
+  Sulphur                0.0%
+
+>> Predicted class: Boron  (confidence: 97.7%, severity: HIGH)
+   Model agreement: 1 of 1 model(s) | Focus: Diffuse (Central, 29.4% area)
+   Note: Manganese deficiency excluded from training (16 images only).
+No warning — this prediction looks reliable.
+
+Recommendation (Boron):
+  Region: Young leaves and growing points
+  Action: Apply borax (Na₂B₄O₇) at 10-20 g/plant, or foliar spray of 0.2 % boric acid.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\banana\b_2_dashboard.png
+Processed in 3.42s
+================================================================
+Crop:  Banana (EffNetV2-S (Single Model) • 384×384)
+Image: b_3.jpg
+Prediction ranking:
+  Boron                  86.0%
+  Zinc                   5.6%
+  Calcium                2.9%
+  Healthy                2.7%
+  Potassium              1.2%
+  Magnesium              0.6%
+  Iron                   0.6%
+  Sulphur                0.4%
+
+>> Predicted class: Boron  (confidence: 86.0%, severity: HIGH)
+   Model agreement: 1 of 1 model(s) | Focus: Diffuse (Lower, 40.8% area)
+   Note: Manganese deficiency excluded from training (16 images only).
+No warning — this prediction looks reliable.
+
+Recommendation (Boron):
+  Region: Young leaves and growing points
+  Action: Apply borax (Na₂B₄O₇) at 10-20 g/plant, or foliar spray of 0.2 % boric acid.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\banana\b_3_dashboard.png
+Processed in 3.67s
+================================================================
+Crop:  Banana (EffNetV2-S (Single Model) • 384×384)
+Image: mn_4.jpg
+Prediction ranking:
+  Zinc                   44.1%
+  Magnesium              20.9%
+  Calcium                16.9%
+  Boron                  9.0%
+  Potassium              3.8%
+  Sulphur                2.9%
+  Healthy                1.2%
+  Iron                   1.1%
+
+>> Predicted class: Zinc  (confidence: 44.1%, severity: MODERATE)
+   Model agreement: 1 of 1 model(s) | Focus: Regional (Central, 19.6% area)
+   Note: Manganese deficiency excluded from training (16 images only).
+[WARNING] LOW CONFIDENCE (44.1%). Runner-up is 'Magnesium' (20.9%) — retake photo with clearer lighting or verify manually.
+
+Recommendation (Zinc):
+  Region: Young leaves — interveinal areas
+  Action: Foliar spray of 0.5 % ZnSO₄. Soil application 25 g ZnSO₄/plant.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\banana\mn_4_dashboard.png
+Processed in 3.60s
+================================================================
+Crop:  Banana (EffNetV2-S (Single Model) • 384×384)
+Image: mn_5.jpg
+Prediction ranking:
+  Potassium              96.2%
+  Zinc                   1.1%
+  Boron                  1.0%
+  Magnesium              0.6%
+  Healthy                0.6%
+  Iron                   0.3%
+  Calcium                0.1%
+  Sulphur                0.1%
+
+>> Predicted class: Potassium  (confidence: 96.2%, severity: HIGH)
+   Model agreement: 1 of 1 model(s) | Focus: Regional (Left, 13.9% area)
+   Note: Manganese deficiency excluded from training (16 images only).
+No warning — this prediction looks reliable.
+
+Recommendation (Potassium):
+  Region: Older leaf margins
+  Action: Apply MOP (KCl) at 200-300 g/plant/year in splits. Banana is a very heavy K feeder.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\banana\mn_5_dashboard.png
+Processed in 3.33s

@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-11-28T15:16:29",
+  "crop": "ashgourd",
+  "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
+  "results": [
+    {
+      "crop": "ashgourd",
+      "display_name": "Ash Gourd",
+      "image": "ash_gourd__healthy (3).JPG",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\ashgourd\\ash_gourd__healthy (3).JPG",
+      "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
+      "predicted_class": "Healthy",
+      "confidence": 0.3651,
+      "severity": "MODERATE",
+      "severity_description": "Uncertain \u2014 possible early deficiency",
+      "agreement": "1/1",
+      "probabilities": {
+        "Healthy": 0.3651,
+        "Nitrogen": 0.3112,
+        "Nitrogen_Potassium": 0.1679,
+        "Potassium": 0.0587,
+        "Potassium_Magnesium": 0.0483,
+        "Powdery_Mildew": 0.028,
+        "Nitrogen_Magnesium": 0.0208
+      },
+      "nutrient_risks": {
+        "Nitrogen Risk": 49.99,
+        "Potassium Risk": 27.49
+      },
+      "gradcam_focus": {
+        "coverage_pct": 27.516682942708332,
+        "peak_val": 1.0,
+        "focus_type": "Regional",
+        "zone": "Central"
+      },
+      "warning": "LOW CONFIDENCE (36.5%). Runner-up is 'Nitrogen' (31.1%) \u2014 retake photo with clearer lighting or verify manually.",
+      "recommendation": {
+        "region": "Entire leaf",
+        "description": "No visible nutrient deficiency symptoms.",
+        "action": "Continue current fertilisation schedule. Monitor regularly.",
+        "severity_note": "No corrective action required."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\ashgourd\\ash_gourd__healthy (3)_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\ashgourd\\ash_gourd__healthy (3)_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\ashgourd\\ash_gourd__healthy (3)_result.txt"
+      }
+    },
+    {
+      "crop": "ashgourd",
+      "display_name": "Ash Gourd",
+      "image": "ash_gourd__healthy (4).JPG",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\ashgourd\\ash_gourd__healthy (4).JPG",
+      "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
+      "predicted_class": "Healthy",
+      "confidence": 0.3062,
+      "severity": "MODERATE",
+      "severity_description": "Uncertain \u2014 possible early deficiency",
+      "agreement": "1/1",
+      "probabilities": {
+        "Healthy": 0.3062,
+        "Nitrogen": 0.2682,
+        "Nitrogen_Potassium": 0.2633,
+        "Potassium": 0.0981,
+        "Potassium_Magnesium": 0.0424,
+        "Powdery_Mildew": 0.0125,
+        "Nitrogen_Magnesium": 0.0092
+      },
+      "nutrient_risks": {
+        "Nitrogen Risk": 54.08,
+        "Potassium Risk": 40.39
+      },
+      "gradcam_focus": {
+        "coverage_pct": 20.335557725694446,
+        "peak_val": 1.0,
+        "focus_type": "Regional",
+        "zone": "Central"
+      },
+      "warning": "LOW CONFIDENCE (30.6%). Runner-up is 'Nitrogen' (26.8%) \u2014 retake photo with clearer lighting or verify manually.",
+      "recommendation": {
+        "region": "Entire leaf",
+        "description": "No visible nutrient deficiency symptoms.",
+        "action": "Continue current fertilisation schedule. Monitor regularly.",
+        "severity_note": "No corrective action required."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\ashgourd\\ash_gourd__healthy (4)_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\ashgourd\\ash_gourd__healthy (4)_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\ashgourd\\ash_gourd__healthy (4)_result.txt"
+      }
+    }
+  ]
+}

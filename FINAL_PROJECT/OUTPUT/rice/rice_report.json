@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-11-28T18:40:01",
+  "crop": "rice",
+  "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
+  "results": [
+    {
+      "crop": "rice",
+      "display_name": "Rice",
+      "image": "IMG_3785.JPG",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\FINAL_PROJECT\\INPUT\\rice\\IMG_3785.JPG",
+      "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
+      "predicted_class": "Potassium",
+      "predicted_label": "Potassium",
+      "confidence": 0.8662,
+      "confidence_label": "87%",
+      "confidence_description": "Strong Potassium deficiency signal",
+      "agreement": "1/1",
+      "probabilities": {
+        "Potassium": 0.8662,
+        "Phosphorus": 0.1251,
+        "Nitrogen": 0.0087
+      },
+      "nutrient_risks": {},
+      "gradcam_focus": {
+        "coverage_pct": 49.81689453125,
+        "peak_val": 1.0,
+        "focus_type": "Diffuse",
+        "zone": "Central",
+        "focus_point": {
+          "x": 0.4348,
+          "y": 0.4271
+        }
+      },
+      "warning": null,
+      "recommendation": {
+        "region": "Leaf tips and margins of older leaves",
+        "description": "Brown / scorched leaf tips, lodging susceptibility, increased disease incidence.",
+        "action": "Apply MOP (KCl) at 40-60 kg K\u2082O/ha. Split: 50 % basal + 50 % at panicle initiation.",
+        "severity_note": "K improves disease resistance and grain quality. Critical later."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\FINAL_PROJECT\\OUTPUT\\rice\\IMG_3785_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\FINAL_PROJECT\\OUTPUT\\rice\\IMG_3785_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\FINAL_PROJECT\\OUTPUT\\rice\\IMG_3785_result.txt"
+      }
+    }
+  ]
+}

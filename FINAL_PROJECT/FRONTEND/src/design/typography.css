@@ -1,0 +1,31 @@
+h1,
+h2,
+h3,
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.4rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.65rem);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fraunces subtle weight breathing reserved strictly for the Fertileaf AI wordmark */
+.wordmark-breath {
+  font-family: 'Fraunces', Georgia, serif;
+  font-variation-settings: 'wght' 520, 'SOFT' 40;
+  transition: font-variation-settings var(--t-quick) var(--ease-out), color var(--t-quick) var(--ease-out);
+}
+
+.wordmark-breath:hover {
+  font-variation-settings: 'wght' 630, 'SOFT' 80;
+}

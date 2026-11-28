@@ -1,0 +1,22 @@
+Crop:  Banana (EffNetV2-S (Single Model) • 384×384)
+Image: mn_5.jpg
+Prediction ranking:
+  Potassium              96.2%
+  Zinc                   1.1%
+  Boron                  1.0%
+  Magnesium              0.6%
+  Healthy                0.6%
+  Iron                   0.3%
+  Calcium                0.1%
+  Sulphur                0.1%
+
+>> Predicted class: Potassium  (confidence: 96.2%, severity: HIGH)
+   Model agreement: 1 of 1 model(s) | Focus: Regional (Left, 13.9% area)
+   Note: Manganese deficiency excluded from training (16 images only).
+No warning — this prediction looks reliable.
+
+Recommendation (Potassium):
+  Region: Older leaf margins
+  Action: Apply MOP (KCl) at 200-300 g/plant/year in splits. Banana is a very heavy K feeder.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\banana\mn_5_dashboard.png
+Processed in 3.33s

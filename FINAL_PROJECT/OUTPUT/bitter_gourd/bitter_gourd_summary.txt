@@ -1,0 +1,48 @@
+Bitter Gourd Prediction Summary (EffNetV2-S (Single Model) • 384×384)
+================================================================
+Total images processed: 2
+================================================================
+
+Crop:  Bitter Gourd (EffNetV2-S (Single Model) • 384×384)
+Image: 1.JPG
+Prediction ranking:
+  Potassium              81.3%
+  Nitrogen               5.7%
+  Healthy                3.8%
+  Nitrogen_Potassium     3.5%
+  Potassium_Magnesium    3.5%
+  Nitrogen_Magnesium     2.1%
+
+>> Predicted class: Potassium  (confidence: 81.3%, severity: HIGH)
+   Model agreement: 1 of 1 model(s) | Focus: Regional (Central, 20.8% area)
+   -> Nitrogen Risk: 11%
+   -> Potassium Risk: 88%
+No warning — this prediction looks reliable.
+
+Recommendation (Potassium):
+  Region: Leaf margins and tips
+  Action: Apply K₂SO₄ or KCl at 10-15 g/plant.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\bitter_gourd\1_dashboard.png
+Processed in 3.43s
+================================================================
+Crop:  Bitter Gourd (EffNetV2-S (Single Model) • 384×384)
+Image: 2.JPG
+Prediction ranking:
+  Potassium              87.2%
+  Nitrogen_Magnesium     5.2%
+  Potassium_Magnesium    2.5%
+  Healthy                2.4%
+  Nitrogen               1.8%
+  Nitrogen_Potassium     0.9%
+
+>> Predicted class: Potassium  (confidence: 87.2%, severity: HIGH)
+   Model agreement: 1 of 1 model(s) | Focus: Diffuse (Central, 30.8% area)
+   -> Nitrogen Risk: 8%
+   -> Potassium Risk: 91%
+No warning — this prediction looks reliable.
+
+Recommendation (Potassium):
+  Region: Leaf margins and tips
+  Action: Apply K₂SO₄ or KCl at 10-15 g/plant.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\bitter_gourd\2_dashboard.png
+Processed in 4.03s

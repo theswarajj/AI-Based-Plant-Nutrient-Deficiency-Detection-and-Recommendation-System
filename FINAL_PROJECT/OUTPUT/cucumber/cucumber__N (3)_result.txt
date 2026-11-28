@@ -1,0 +1,19 @@
+Crop:  Cucumber (convnext_tiny (5-Fold CV) • 448×448)
+Image: cucumber__N (3).JPG
+Prediction ranking:
+  N_K                    47.5%
+  N                      34.5%
+  K                      15.0%
+  healthy                3.0%
+
+>> Predicted class: N_K  (confidence: 47.5%, severity: MODERATE)
+   Model agreement: 3 of 5 model(s) | Focus: Focused (Central, 10.3% area)
+   -> Nitrogen Risk (N+N_K): 82%
+   -> Potassium Risk (K+N_K): 62%
+[WARNING] CLOSE MARGIN: 'N_K' (47.5%) and 'N' (34.5%) are close — inspect the leaf carefully.
+
+Recommendation (N_K):
+  Region: Widespread — older leaves and leaf margins
+  Action: Apply balanced NPK (19-19-19) or potassium nitrate (13-0-45) plus supplemental urea.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\cucumber\cucumber__N (3)_dashboard.png
+Processed in 8.91s

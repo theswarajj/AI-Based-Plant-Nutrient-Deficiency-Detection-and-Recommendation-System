@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-11-28T15:17:44",
+  "crop": "eggplant",
+  "model_info": "EffNetV2-S (5-Fold CV) \u2022 384\u00d7384",
+  "results": [
+    {
+      "crop": "eggplant",
+      "display_name": "Eggplant",
+      "image": "eggplant__JAS (1).JPG",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\eggplant\\eggplant__JAS (1).JPG",
+      "model_info": "EffNetV2-S (5-Fold CV) \u2022 384\u00d7384",
+      "predicted_class": "Potassium",
+      "confidence": 0.5478,
+      "severity": "MODERATE\u2013HIGH",
+      "severity_description": "Likely Potassium deficiency",
+      "agreement": "4/5",
+      "probabilities": {
+        "Potassium": 0.5478,
+        "Nitrogen_Potassium": 0.377,
+        "Healthy": 0.0657,
+        "Nitrogen": 0.0095
+      },
+      "nutrient_risks": {
+        "Nitrogen Risk": 38.65,
+        "Potassium Risk": 92.47
+      },
+      "gradcam_focus": {
+        "coverage_pct": 14.439561631944445,
+        "peak_val": 1.0,
+        "focus_type": "Regional",
+        "zone": "Central"
+      },
+      "warning": "UNCERTAIN: 'Potassium' and 'Nitrogen_Potassium' are visually similar and often confused (54.8% vs 37.7%). Inspect closely before fertilizing.",
+      "recommendation": {
+        "region": "Older leaf margins and interveinal edges",
+        "description": "Marginal chlorosis turning into dark brown necrosis/scorch; poor fruit gloss and weight.",
+        "action": "Apply muriate of potash (KCl) or potassium sulfate (K\u2082SO\u2084) at 10-15 g/plant.",
+        "severity_note": "Potassium supports flower retention, fruit quality, and stress tolerance."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\eggplant\\eggplant__JAS (1)_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\eggplant\\eggplant__JAS (1)_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\eggplant\\eggplant__JAS (1)_result.txt"
+      }
+    },
+    {
+      "crop": "eggplant",
+      "display_name": "Eggplant",
+      "image": "eggplant__JAS (2).JPG",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\eggplant\\eggplant__JAS (2).JPG",
+      "model_info": "EffNetV2-S (5-Fold CV) \u2022 384\u00d7384",
+      "predicted_class": "Potassium",
+      "confidence": 0.8293,
+      "severity": "HIGH",
+      "severity_description": "Strong Potassium deficiency detected",
+      "agreement": "5/5",
+      "probabilities": {
+        "Potassium": 0.8293,
+        "Healthy": 0.0696,
+        "Nitrogen": 0.0587,
+        "Nitrogen_Potassium": 0.0424
+      },
+      "nutrient_risks": {
+        "Nitrogen Risk": 10.11,
+        "Potassium Risk": 87.17
+      },
+      "gradcam_focus": {
+        "coverage_pct": 16.37844509548611,
+        "peak_val": 1.0,
+        "focus_type": "Regional",
+        "zone": "Left"
+      },
+      "warning": null,
+      "recommendation": {
+        "region": "Older leaf margins and interveinal edges",
+        "description": "Marginal chlorosis turning into dark brown necrosis/scorch; poor fruit gloss and weight.",
+        "action": "Apply muriate of potash (KCl) or potassium sulfate (K\u2082SO\u2084) at 10-15 g/plant.",
+        "severity_note": "Potassium supports flower retention, fruit quality, and stress tolerance."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\eggplant\\eggplant__JAS (2)_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\eggplant\\eggplant__JAS (2)_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\eggplant\\eggplant__JAS (2)_result.txt"
+      }
+    }
+  ]
+}

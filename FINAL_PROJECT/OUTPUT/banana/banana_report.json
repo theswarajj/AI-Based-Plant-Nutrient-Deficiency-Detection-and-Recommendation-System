@@ -1,0 +1,171 @@
+{
+  "generated_at": "2026-11-28T15:16:21",
+  "crop": "banana",
+  "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
+  "results": [
+    {
+      "crop": "banana",
+      "display_name": "Banana",
+      "image": "b_2.jpg",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\banana\\b_2.jpg",
+      "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
+      "predicted_class": "Boron",
+      "confidence": 0.9773,
+      "severity": "HIGH",
+      "severity_description": "Strong Boron deficiency detected",
+      "agreement": "1/1",
+      "probabilities": {
+        "Boron": 0.9773,
+        "Potassium": 0.0156,
+        "Zinc": 0.0041,
+        "Magnesium": 0.0009,
+        "Healthy": 0.0009,
+        "Iron": 0.0005,
+        "Calcium": 0.0004,
+        "Sulphur": 0.0003
+      },
+      "nutrient_risks": {},
+      "gradcam_focus": {
+        "coverage_pct": 29.4189453125,
+        "peak_val": 1.0,
+        "focus_type": "Diffuse",
+        "zone": "Central"
+      },
+      "warning": null,
+      "recommendation": {
+        "region": "Young leaves and growing points",
+        "description": "Deformed / curled new leaves, white streaks, thickened lamina.",
+        "action": "Apply borax (Na\u2082B\u2084O\u2087) at 10-20 g/plant, or foliar spray of 0.2 % boric acid.",
+        "severity_note": "Boron is immobile \u2014 symptoms appear on newest growth."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\banana\\b_2_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\banana\\b_2_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\banana\\b_2_result.txt"
+      }
+    },
+    {
+      "crop": "banana",
+      "display_name": "Banana",
+      "image": "b_3.jpg",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\banana\\b_3.jpg",
+      "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
+      "predicted_class": "Boron",
+      "confidence": 0.8597,
+      "severity": "HIGH",
+      "severity_description": "Strong Boron deficiency detected",
+      "agreement": "1/1",
+      "probabilities": {
+        "Boron": 0.8597,
+        "Zinc": 0.0565,
+        "Calcium": 0.0294,
+        "Healthy": 0.0266,
+        "Potassium": 0.012,
+        "Magnesium": 0.0064,
+        "Iron": 0.0056,
+        "Sulphur": 0.0037
+      },
+      "nutrient_risks": {},
+      "gradcam_focus": {
+        "coverage_pct": 40.83455403645833,
+        "peak_val": 1.0,
+        "focus_type": "Diffuse",
+        "zone": "Lower"
+      },
+      "warning": null,
+      "recommendation": {
+        "region": "Young leaves and growing points",
+        "description": "Deformed / curled new leaves, white streaks, thickened lamina.",
+        "action": "Apply borax (Na\u2082B\u2084O\u2087) at 10-20 g/plant, or foliar spray of 0.2 % boric acid.",
+        "severity_note": "Boron is immobile \u2014 symptoms appear on newest growth."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\banana\\b_3_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\banana\\b_3_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\banana\\b_3_result.txt"
+      }
+    },
+    {
+      "crop": "banana",
+      "display_name": "Banana",
+      "image": "mn_4.jpg",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\banana\\mn_4.jpg",
+      "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
+      "predicted_class": "Zinc",
+      "confidence": 0.4415,
+      "severity": "MODERATE",
+      "severity_description": "Possible Zinc deficiency",
+      "agreement": "1/1",
+      "probabilities": {
+        "Zinc": 0.4415,
+        "Magnesium": 0.2091,
+        "Calcium": 0.1689,
+        "Boron": 0.09,
+        "Potassium": 0.0379,
+        "Sulphur": 0.0293,
+        "Healthy": 0.0123,
+        "Iron": 0.011
+      },
+      "nutrient_risks": {},
+      "gradcam_focus": {
+        "coverage_pct": 19.615342881944446,
+        "peak_val": 1.0,
+        "focus_type": "Regional",
+        "zone": "Central"
+      },
+      "warning": "LOW CONFIDENCE (44.1%). Runner-up is 'Magnesium' (20.9%) \u2014 retake photo with clearer lighting or verify manually.",
+      "recommendation": {
+        "region": "Young leaves \u2014 interveinal areas",
+        "description": "Small, narrow leaves with interveinal chlorosis ('little leaf').",
+        "action": "Foliar spray of 0.5 % ZnSO\u2084. Soil application 25 g ZnSO\u2084/plant.",
+        "severity_note": "Zinc is immobile \u2014 symptoms appear on youngest growth."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\banana\\mn_4_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\banana\\mn_4_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\banana\\mn_4_result.txt"
+      }
+    },
+    {
+      "crop": "banana",
+      "display_name": "Banana",
+      "image": "mn_5.jpg",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\banana\\mn_5.jpg",
+      "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
+      "predicted_class": "Potassium",
+      "confidence": 0.9616,
+      "severity": "HIGH",
+      "severity_description": "Strong Potassium deficiency detected",
+      "agreement": "1/1",
+      "probabilities": {
+        "Potassium": 0.9616,
+        "Zinc": 0.0112,
+        "Boron": 0.0099,
+        "Magnesium": 0.0065,
+        "Healthy": 0.0056,
+        "Iron": 0.003,
+        "Calcium": 0.0012,
+        "Sulphur": 0.0011
+      },
+      "nutrient_risks": {},
+      "gradcam_focus": {
+        "coverage_pct": 13.892279730902779,
+        "peak_val": 1.0,
+        "focus_type": "Regional",
+        "zone": "Left"
+      },
+      "warning": null,
+      "recommendation": {
+        "region": "Older leaf margins",
+        "description": "Rapid yellowing of older leaves, marginal scorch, premature senescence. Orange / yellow leaf margins.",
+        "action": "Apply MOP (KCl) at 200-300 g/plant/year in splits. Banana is a very heavy K feeder.",
+        "severity_note": "K is critical for bunch development in banana."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\banana\\mn_5_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\banana\\mn_5_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\banana\\mn_5_result.txt"
+      }
+    }
+  ]
+}

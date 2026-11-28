@@ -1,0 +1,22 @@
+Crop:  Banana (EffNetV2-S (Single Model) • 384×384)
+Image: mn_4.jpg
+Prediction ranking:
+  Zinc                   44.1%
+  Magnesium              20.9%
+  Calcium                16.9%
+  Boron                  9.0%
+  Potassium              3.8%
+  Sulphur                2.9%
+  Healthy                1.2%
+  Iron                   1.1%
+
+>> Predicted class: Zinc  (confidence: 44.1%, severity: MODERATE)
+   Model agreement: 1 of 1 model(s) | Focus: Regional (Central, 19.6% area)
+   Note: Manganese deficiency excluded from training (16 images only).
+[WARNING] LOW CONFIDENCE (44.1%). Runner-up is 'Magnesium' (20.9%) — retake photo with clearer lighting or verify manually.
+
+Recommendation (Zinc):
+  Region: Young leaves — interveinal areas
+  Action: Foliar spray of 0.5 % ZnSO₄. Soil application 25 g ZnSO₄/plant.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\banana\mn_4_dashboard.png
+Processed in 3.60s

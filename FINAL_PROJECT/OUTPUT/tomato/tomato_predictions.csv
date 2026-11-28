@@ -1,0 +1,3 @@
+image,prediction,confidence_%,severity,agreement,P(healthy)_%,P(K)_%,P(N)_%,P(N_K)_%
+tomato__N_K (16).JPG,N_K,82.6,HIGH,4/5,2.9,3.6,10.8,82.6
+tomato__N_K (3).JPG,N_K,94.0,HIGH,5/5,2.1,2.2,1.6,94.0

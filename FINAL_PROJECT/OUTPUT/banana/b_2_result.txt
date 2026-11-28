@@ -1,0 +1,22 @@
+Crop:  Banana (EffNetV2-S (Single Model) • 384×384)
+Image: b_2.jpg
+Prediction ranking:
+  Boron                  97.7%
+  Potassium              1.6%
+  Zinc                   0.4%
+  Magnesium              0.1%
+  Healthy                0.1%
+  Iron                   0.1%
+  Calcium                0.0%
+  Sulphur                0.0%
+
+>> Predicted class: Boron  (confidence: 97.7%, severity: HIGH)
+   Model agreement: 1 of 1 model(s) | Focus: Diffuse (Central, 29.4% area)
+   Note: Manganese deficiency excluded from training (16 images only).
+No warning — this prediction looks reliable.
+
+Recommendation (Boron):
+  Region: Young leaves and growing points
+  Action: Apply borax (Na₂B₄O₇) at 10-20 g/plant, or foliar spray of 0.2 % boric acid.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\banana\b_2_dashboard.png
+Processed in 3.42s

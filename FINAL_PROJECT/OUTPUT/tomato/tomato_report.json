@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-11-28T15:18:04",
+  "crop": "tomato",
+  "model_info": "convnext_tiny (5-Fold CV) \u2022 448\u00d7448",
+  "results": [
+    {
+      "crop": "tomato",
+      "display_name": "Tomato",
+      "image": "tomato__N_K (16).JPG",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\tomato\\tomato__N_K (16).JPG",
+      "model_info": "convnext_tiny (5-Fold CV) \u2022 448\u00d7448",
+      "predicted_class": "N_K",
+      "confidence": 0.8264,
+      "severity": "HIGH",
+      "severity_description": "Strong N_K deficiency detected",
+      "agreement": "4/5",
+      "probabilities": {
+        "N_K": 0.8264,
+        "N": 0.1081,
+        "K": 0.0364,
+        "healthy": 0.029
+      },
+      "nutrient_risks": {
+        "Nitrogen Risk (N+N_K)": 93.45,
+        "Potassium Risk (K+N_K)": 86.28
+      },
+      "gradcam_focus": {
+        "coverage_pct": 6.749740911989796,
+        "peak_val": 1.0,
+        "focus_type": "Focused",
+        "zone": "Central"
+      },
+      "warning": null,
+      "recommendation": {
+        "region": "Widespread \u2014 older leaves and leaflet margins",
+        "description": "Combined N + K deficiency: general chlorosis accompanied by marginal necrosis on older leaves.",
+        "action": "Apply balanced NPK (19-19-19) or potassium nitrate plus nitrogen top-dressing.",
+        "severity_note": "Combined deficiency \u2014 address promptly to protect fruit yield."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\tomato\\tomato__N_K (16)_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\tomato\\tomato__N_K (16)_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\tomato\\tomato__N_K (16)_result.txt"
+      }
+    },
+    {
+      "crop": "tomato",
+      "display_name": "Tomato",
+      "image": "tomato__N_K (3).JPG",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\tomato\\tomato__N_K (3).JPG",
+      "model_info": "convnext_tiny (5-Fold CV) \u2022 448\u00d7448",
+      "predicted_class": "N_K",
+      "confidence": 0.9404,
+      "severity": "HIGH",
+      "severity_description": "Strong N_K deficiency detected",
+      "agreement": "5/5",
+      "probabilities": {
+        "N_K": 0.9404,
+        "K": 0.0221,
+        "healthy": 0.0212,
+        "N": 0.0163
+      },
+      "nutrient_risks": {
+        "Nitrogen Risk (N+N_K)": 95.67,
+        "Potassium Risk (K+N_K)": 96.26
+      },
+      "gradcam_focus": {
+        "coverage_pct": 4.632692920918367,
+        "peak_val": 1.0,
+        "focus_type": "Focused",
+        "zone": "Central"
+      },
+      "warning": null,
+      "recommendation": {
+        "region": "Widespread \u2014 older leaves and leaflet margins",
+        "description": "Combined N + K deficiency: general chlorosis accompanied by marginal necrosis on older leaves.",
+        "action": "Apply balanced NPK (19-19-19) or potassium nitrate plus nitrogen top-dressing.",
+        "severity_note": "Combined deficiency \u2014 address promptly to protect fruit yield."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\tomato\\tomato__N_K (3)_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\tomato\\tomato__N_K (3)_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\tomato\\tomato__N_K (3)_result.txt"
+      }
+    }
+  ]
+}

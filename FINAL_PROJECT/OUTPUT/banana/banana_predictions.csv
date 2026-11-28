@@ -1,0 +1,5 @@
+image,prediction,confidence_%,severity,agreement,P(Boron)_%,P(Calcium)_%,P(Healthy)_%,P(Iron)_%,P(Magnesium)_%,P(Potassium)_%,P(Sulphur)_%,P(Zinc)_%
+b_2.jpg,Boron,97.7,HIGH,1/1,97.7,0.0,0.1,0.1,0.1,1.6,0.0,0.4
+b_3.jpg,Boron,86.0,HIGH,1/1,86.0,2.9,2.7,0.6,0.6,1.2,0.4,5.6
+mn_4.jpg,Zinc,44.1,MODERATE,1/1,9.0,16.9,1.2,1.1,20.9,3.8,2.9,44.1
+mn_5.jpg,Potassium,96.2,HIGH,1/1,1.0,0.1,0.6,0.3,0.6,96.2,0.1,1.1

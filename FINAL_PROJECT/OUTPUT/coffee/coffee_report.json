@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-11-28T15:31:02",
+  "crop": "coffee",
+  "model_info": "convnext_small (5-Fold CV) \u2022 384\u00d7512",
+  "results": [
+    {
+      "crop": "coffee",
+      "display_name": "Coffee",
+      "image": "Ca (2).jpg",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\coffee\\Ca (2).jpg",
+      "model_info": "convnext_small (5-Fold CV) \u2022 384\u00d7512",
+      "predicted_class": "calcium-Ca",
+      "confidence": 0.7524,
+      "severity": "HIGH",
+      "severity_description": "Strong calcium-Ca deficiency signal",
+      "agreement": "4/5",
+      "probabilities": {
+        "calcium-Ca": 0.7524,
+        "boron-B": 0.1656,
+        "phosphorus-P": 0.0146,
+        "more-deficiencies": 0.0143,
+        "potasium-K": 0.0126,
+        "nitrogen-N": 0.0112,
+        "magnesium-Mg": 0.011,
+        "iron-Fe": 0.0097,
+        "manganese-Mn": 0.0085
+      },
+      "nutrient_risks": {},
+      "gradcam_focus": {
+        "coverage_pct": 3.2623291015625,
+        "peak_val": 1.0,
+        "focus_type": "Focused",
+        "zone": "Left"
+      },
+      "warning": null,
+      "recommendation": {
+        "region": "Young leaves and margins",
+        "description": "Cupping or downward hooking of young leaves with pale margins and weak tissue growth.",
+        "action": "Apply agricultural lime or gypsum (CaSO\u2084) based on soil pH, or 0.5 % calcium nitrate foliar spray.",
+        "severity_note": "Calcium is immobile \u2014 check acidic coffee soil pH (5.5-6.5)."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\coffee\\Ca (2)_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\coffee\\Ca (2)_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\coffee\\Ca (2)_result.txt"
+      }
+    }
+  ]
+}

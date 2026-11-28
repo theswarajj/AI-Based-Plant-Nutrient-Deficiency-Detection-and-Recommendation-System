@@ -1,0 +1,19 @@
+Crop:  Tomato (convnext_tiny (5-Fold CV) • 448×448)
+Image: tomato__N_K (16).JPG
+Prediction ranking:
+  N_K                    82.6%
+  N                      10.8%
+  K                      3.6%
+  healthy                2.9%
+
+>> Predicted class: N_K  (confidence: 82.6%, severity: HIGH)
+   Model agreement: 4 of 5 model(s) | Focus: Focused (Central, 6.7% area)
+   -> Nitrogen Risk (N+N_K): 93%
+   -> Potassium Risk (K+N_K): 86%
+No warning — this prediction looks reliable.
+
+Recommendation (N_K):
+  Region: Widespread — older leaves and leaflet margins
+  Action: Apply balanced NPK (19-19-19) or potassium nitrate plus nitrogen top-dressing.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\tomato\tomato__N_K (16)_dashboard.png
+Processed in 8.87s

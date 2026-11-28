@@ -1,0 +1,19 @@
+Crop:  Cucumber (convnext_tiny (5-Fold CV) • 448×448)
+Image: cucumber__N (2).JPG
+Prediction ranking:
+  N                      75.2%
+  N_K                    17.2%
+  healthy                5.0%
+  K                      2.5%
+
+>> Predicted class: N  (confidence: 75.2%, severity: HIGH)
+   Model agreement: 5 of 5 model(s) | Focus: Focused (Central, 1.5% area)
+   -> Nitrogen Risk (N+N_K): 92%
+   -> Potassium Risk (K+N_K): 20%
+No warning — this prediction looks reliable.
+
+Recommendation (N):
+  Region: Older / lower leaves
+  Action: Apply urea (46-0-0) at 5-10 g/plant or 1.5-2 % urea foliar spray; maintain steady fertigation.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\cucumber\cucumber__N (2)_dashboard.png
+Processed in 9.08s

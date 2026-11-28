@@ -1,0 +1,2 @@
+image,prediction,confidence_%,severity,agreement,P(boron-B)_%,P(calcium-Ca)_%,P(iron-Fe)_%,P(magnesium-Mg)_%,P(manganese-Mn)_%,P(more-deficiencies)_%,P(nitrogen-N)_%,P(phosphorus-P)_%,P(potasium-K)_%
+Ca (2).jpg,calcium-Ca,75.2,HIGH,4/5,16.6,75.2,1.0,1.1,0.9,1.4,1.1,1.5,1.3

@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-11-28T15:16:37",
+  "crop": "bitter_gourd",
+  "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
+  "results": [
+    {
+      "crop": "bitter_gourd",
+      "display_name": "Bitter Gourd",
+      "image": "1.JPG",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\bitter_gourd\\1.JPG",
+      "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
+      "predicted_class": "Potassium",
+      "confidence": 0.8133,
+      "severity": "HIGH",
+      "severity_description": "Strong Potassium deficiency detected",
+      "agreement": "1/1",
+      "probabilities": {
+        "Potassium": 0.8133,
+        "Nitrogen": 0.0572,
+        "Healthy": 0.0382,
+        "Nitrogen_Potassium": 0.0351,
+        "Potassium_Magnesium": 0.0347,
+        "Nitrogen_Magnesium": 0.0215
+      },
+      "nutrient_risks": {
+        "Nitrogen Risk": 11.38,
+        "Potassium Risk": 88.31
+      },
+      "gradcam_focus": {
+        "coverage_pct": 20.808919270833336,
+        "peak_val": 1.0,
+        "focus_type": "Regional",
+        "zone": "Central"
+      },
+      "warning": null,
+      "recommendation": {
+        "region": "Leaf margins and tips",
+        "description": "Marginal scorch on older leaves, poor fruit quality.",
+        "action": "Apply K\u2082SO\u2084 or KCl at 10-15 g/plant.",
+        "severity_note": "K essential for fruit quality and disease resistance."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\bitter_gourd\\1_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\bitter_gourd\\1_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\bitter_gourd\\1_result.txt"
+      }
+    },
+    {
+      "crop": "bitter_gourd",
+      "display_name": "Bitter Gourd",
+      "image": "2.JPG",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\bitter_gourd\\2.JPG",
+      "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
+      "predicted_class": "Potassium",
+      "confidence": 0.872,
+      "severity": "HIGH",
+      "severity_description": "Strong Potassium deficiency detected",
+      "agreement": "1/1",
+      "probabilities": {
+        "Potassium": 0.872,
+        "Nitrogen_Magnesium": 0.052,
+        "Potassium_Magnesium": 0.0249,
+        "Healthy": 0.024,
+        "Nitrogen": 0.0179,
+        "Nitrogen_Potassium": 0.0093
+      },
+      "nutrient_risks": {
+        "Nitrogen Risk": 7.92,
+        "Potassium Risk": 90.61
+      },
+      "gradcam_focus": {
+        "coverage_pct": 30.79766167534722,
+        "peak_val": 1.0,
+        "focus_type": "Diffuse",
+        "zone": "Central"
+      },
+      "warning": null,
+      "recommendation": {
+        "region": "Leaf margins and tips",
+        "description": "Marginal scorch on older leaves, poor fruit quality.",
+        "action": "Apply K\u2082SO\u2084 or KCl at 10-15 g/plant.",
+        "severity_note": "K essential for fruit quality and disease resistance."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\bitter_gourd\\2_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\bitter_gourd\\2_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\bitter_gourd\\2_result.txt"
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-11-28T15:17:26",
+  "crop": "cucumber",
+  "model_info": "convnext_tiny (5-Fold CV) \u2022 448\u00d7448",
+  "results": [
+    {
+      "crop": "cucumber",
+      "display_name": "Cucumber",
+      "image": "cucumber__N (2).JPG",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\cucumber\\cucumber__N (2).JPG",
+      "model_info": "convnext_tiny (5-Fold CV) \u2022 448\u00d7448",
+      "predicted_class": "N",
+      "confidence": 0.752,
+      "severity": "HIGH",
+      "severity_description": "Strong N deficiency detected",
+      "agreement": "5/5",
+      "probabilities": {
+        "N": 0.752,
+        "N_K": 0.1723,
+        "healthy": 0.0504,
+        "K": 0.0253
+      },
+      "nutrient_risks": {
+        "Nitrogen Risk (N+N_K)": 92.43,
+        "Potassium Risk (K+N_K)": 19.76
+      },
+      "gradcam_focus": {
+        "coverage_pct": 1.5385841836734695,
+        "peak_val": 1.0,
+        "focus_type": "Focused",
+        "zone": "Central"
+      },
+      "warning": null,
+      "recommendation": {
+        "region": "Older / lower leaves",
+        "description": "Uniform pale green to yellow chlorosis starting on older leaves; slow vine elongation.",
+        "action": "Apply urea (46-0-0) at 5-10 g/plant or 1.5-2 % urea foliar spray; maintain steady fertigation.",
+        "severity_note": "Nitrogen is mobile \u2014 symptoms always start on oldest leaves."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\cucumber\\cucumber__N (2)_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\cucumber\\cucumber__N (2)_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\cucumber\\cucumber__N (2)_result.txt"
+      }
+    },
+    {
+      "crop": "cucumber",
+      "display_name": "Cucumber",
+      "image": "cucumber__N (3).JPG",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\INPUT\\cucumber\\cucumber__N (3).JPG",
+      "model_info": "convnext_tiny (5-Fold CV) \u2022 448\u00d7448",
+      "predicted_class": "N_K",
+      "confidence": 0.4748,
+      "severity": "MODERATE",
+      "severity_description": "Possible N_K deficiency",
+      "agreement": "3/5",
+      "probabilities": {
+        "N_K": 0.4748,
+        "N": 0.3448,
+        "K": 0.15,
+        "healthy": 0.0304
+      },
+      "nutrient_risks": {
+        "Nitrogen Risk (N+N_K)": 81.96,
+        "Potassium Risk (K+N_K)": 62.48
+      },
+      "gradcam_focus": {
+        "coverage_pct": 10.256895727040815,
+        "peak_val": 1.0,
+        "focus_type": "Focused",
+        "zone": "Central"
+      },
+      "warning": "CLOSE MARGIN: 'N_K' (47.5%) and 'N' (34.5%) are close \u2014 inspect the leaf carefully.",
+      "recommendation": {
+        "region": "Widespread \u2014 older leaves and leaf margins",
+        "description": "Combined Nitrogen and Potassium deficiency: general leaf yellowing paired with brown marginal scorch.",
+        "action": "Apply balanced NPK (19-19-19) or potassium nitrate (13-0-45) plus supplemental urea.",
+        "severity_note": "Combined N + K deficit severely limits vine vigour and fruiting."
+      },
+      "outputs": {
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\cucumber\\cucumber__N (3)_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\cucumber\\cucumber__N (3)_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\PROJECT_50%\\OUTPUT\\cucumber\\cucumber__N (3)_result.txt"
+      }
+    }
+  ]
+}

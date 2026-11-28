@@ -1,0 +1,58 @@
+:root {
+  --paper: #ffffff;
+  --mist: #f5f9f6;
+  --line: #e3ece6;
+  --ink: #10281c;
+  --muted: #51645a;
+
+  --leaf-50: #eef7f1;
+  --leaf-200: #b3ddc2;
+  --leaf-400: #4fab76;
+  --leaf-500: #2c9060;
+  --leaf-600: #1b7a4c;
+  --leaf-700: #15613c;
+  --leaf-900: #0a3322;
+
+  --marigold: #e3a008;
+  --marigold-50: #fff6dc;
+  --marigold-ink: #7a4b00;
+
+  --danger: #b42318;
+  --danger-50: #fef3f2;
+
+  --n: #2a6fdb;
+  --p: #c2620f;
+  --k: #7c4ddb;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-instant: 120ms;
+  --t-quick: 220ms;
+  --t-base: 380ms;
+  --t-slow: 700ms;
+
+  --r-chip: 999px;
+  --r-control: 10px;
+  --r-card: 16px;
+  --r-panel: 28px;
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,82 +1,98 @@
 # =====================================================================
 # AI-Based Plant Nutrient Deficiency Detection & Recommendation System
-# .gitignore Configuration
+# Root .gitignore for GitHub Desktop & Git CLI
 # =====================================================================
 
 # ---------------------------------------------------------------------
-# 1. Model Weights & Checkpoints (Heavy Binaries > 50MB - Host via cloud/drive)
+# 1. Model Weights & Checkpoints (41 MB - 192 MB binaries; exceed/near GitHub limits)
 # ---------------------------------------------------------------------
 *.pt
 *.pth
-*.pwf
-*.weights.h5
+*.safetensors
+*.onnx
+*.ckpt
+*.bin
 *.h5
 *.hdf5
 *.keras
-*.ckpt
-*.bin
-*.onnx
+*.pwf
 *.tflite
 *.pb
 
-# Keep metadata, label dictionaries, and evaluation reports
+# Keep lightweight model metadata, class label maps, and CV evaluation reports
 !**/labels.json
 !**/split_report.json
 !**/cv_report.json
 
 # ---------------------------------------------------------------------
-# 2. Large Image Datasets (Raw and Processed Splits)
+# 2. Raw Datasets, Caches & Preprocessed Image Splits (GB-scale image sets)
 # ---------------------------------------------------------------------
+**/DATASET/
+**/dataset/
+**/dataset1/
+**/datasets/
+**/raw_dataset/
+**/CACHE/
+**/CACHE_512/
 **/processed/train/
 **/processed/val/
 **/processed/test/
-**/DATASET/
-**/dataset/
-**/datasets/
-**/raw_dataset/
-**/data/
+**/PROCESSED/train/
+**/PROCESSED/val/
+**/PROCESSED/test/
 
-# Keep sample test images for quick inference demonstration
-!PROJECT_50%/INPUT/**
+# Keep curated sample input images and pre-generated diagnostic outputs in FINAL_PROJECT/
+!FINAL_PROJECT/INPUT/
+!FINAL_PROJECT/INPUT/**
+!FINAL_PROJECT/OUTPUT/
 
-# Keep outputs, diagnostic dashboards, attributions, and markdown assets
-!assets/**
-!PROJECT_50%/OUTPUT/**
+# Exclude mutable runtime web server state and transient browser scan assets
+FINAL_PROJECT/OUTPUT/.web_scans/
+FINAL_PROJECT/OUTPUT/harita_backend_state.json
+**/.web_scans/
+**/harita_backend_state.json
 
 # ---------------------------------------------------------------------
-# 3. Python Bytecode & Cache Artifacts
+# 3. Node.js / Frontend Build & Dependency Caches (FINAL_PROJECT/FRONTEND)
+# ---------------------------------------------------------------------
+node_modules/
+**/node_modules/
+FINAL_PROJECT/FRONTEND/dist/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+.next/
+coverage/
+
+# ---------------------------------------------------------------------
+# 4. Python Bytecode, Packaging & Virtual Environments
 # ---------------------------------------------------------------------
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
-
-# Distribution / packaging
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-pip-wheel-metadata/
-share/python-wheels/
+/build/
+/develop-eggs/
+/dist/
+/downloads/
+/eggs/
+/.eggs/
+/lib/
+/lib64/
+/parts/
+/sdist/
+/var/
+/wheels/
 *.egg-info/
 .installed.cfg
 *.egg
 MANIFEST
 *.manifest
 *.spec
-
-# ---------------------------------------------------------------------
-# 4. Virtual Environments
-# ---------------------------------------------------------------------
 .venv/
 venv/
 ENV/
@@ -85,12 +101,17 @@ env.bak/
 venv.bak/
 
 # ---------------------------------------------------------------------
-# 5. IDE, Editors, and OS-Specific Files
+# 5. IDE, Editors, Environment Secrets & OS Junk
 # ---------------------------------------------------------------------
 .vscode/
 .idea/
 *.sublime-project
 *.sublime-workspace
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 .DS_Store
 .DS_Store?
 ._*
@@ -101,21 +122,3 @@ Thumbs.db
 desktop.ini
 *.tmp
 *.log
-
-# ---------------------------------------------------------------------
-# 6. Web / React Platform (Dual Login Portal Artifacts)
-# ---------------------------------------------------------------------
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnp/
-.pnp.js
-coverage/
-.next/
-out/
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local

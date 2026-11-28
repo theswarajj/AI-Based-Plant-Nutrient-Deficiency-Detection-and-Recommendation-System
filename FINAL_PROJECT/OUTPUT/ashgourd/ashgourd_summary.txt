@@ -1,0 +1,50 @@
+Ash Gourd Prediction Summary (EffNetV2-S (Single Model) • 384×384)
+================================================================
+Total images processed: 2
+================================================================
+
+Crop:  Ash Gourd (EffNetV2-S (Single Model) • 384×384)
+Image: ash_gourd__healthy (3).JPG
+Prediction ranking:
+  Healthy                36.5%
+  Nitrogen               31.1%
+  Nitrogen_Potassium     16.8%
+  Potassium              5.9%
+  Potassium_Magnesium    4.8%
+  Powdery_Mildew         2.8%
+  Nitrogen_Magnesium     2.1%
+
+>> Predicted class: Healthy  (confidence: 36.5%, severity: MODERATE)
+   Model agreement: 1 of 1 model(s) | Focus: Regional (Central, 27.5% area)
+   -> Nitrogen Risk: 50%
+   -> Potassium Risk: 27%
+[WARNING] LOW CONFIDENCE (36.5%). Runner-up is 'Nitrogen' (31.1%) — retake photo with clearer lighting or verify manually.
+
+Recommendation (Healthy):
+  Region: Entire leaf
+  Action: Continue current fertilisation schedule. Monitor regularly.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\ashgourd\ash_gourd__healthy (3)_dashboard.png
+Processed in 3.56s
+================================================================
+Crop:  Ash Gourd (EffNetV2-S (Single Model) • 384×384)
+Image: ash_gourd__healthy (4).JPG
+Prediction ranking:
+  Healthy                30.6%
+  Nitrogen               26.8%
+  Nitrogen_Potassium     26.3%
+  Potassium              9.8%
+  Potassium_Magnesium    4.2%
+  Powdery_Mildew         1.2%
+  Nitrogen_Magnesium     0.9%
+
+>> Predicted class: Healthy  (confidence: 30.6%, severity: MODERATE)
+   Model agreement: 1 of 1 model(s) | Focus: Regional (Central, 20.3% area)
+   -> Nitrogen Risk: 54%
+   -> Potassium Risk: 40%
+[WARNING] LOW CONFIDENCE (30.6%). Runner-up is 'Nitrogen' (26.8%) — retake photo with clearer lighting or verify manually.
+
+Recommendation (Healthy):
+  Region: Entire leaf
+  Action: Continue current fertilisation schedule. Monitor regularly.
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\PROJECT_50%\OUTPUT\ashgourd\ash_gourd__healthy (4)_dashboard.png
+Processed in 3.56s
