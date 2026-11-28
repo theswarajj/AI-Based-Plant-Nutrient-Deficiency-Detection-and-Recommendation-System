@@ -1,4 +1,4 @@
-# 🌱 AI-Based Plant Nutrient Deficiency Detection and Recommendation System (Fertileaf AI)
+# 🌱 AI-Based Plant Nutrient Deficiency Detection and Recommendation System 
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.5%2B-ee4c2c.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
