@@ -13,10 +13,12 @@ import {
   MessageSquarePlus,
 } from 'lucide-react';
 import { CROP_BY_KEY } from '@/config/crops';
+import { evaluateConditionGrade } from '@/lib/conditionGrade';
 import { generateScanReportPdf, type FieldPlanSnapshot } from '@/lib/pdfReport';
 import { useAppStore } from '@/store/useAppStore';
 import { SpecimenPlate } from '@/features/components/SpecimenPlate';
 import { ConfidencePanel } from '@/features/components/ConfidencePanel';
+import { ConditionGradeCard } from '@/features/components/ConditionGradeCard';
 import { FieldFertilizerPlanner } from '@/features/components/FieldFertilizerPlanner';
 import { NutrientExplainer } from '@/features/components/NutrientExplainer';
 import { PageReveal } from '@/features/components/MotionPrimitives';
@@ -64,6 +66,12 @@ export function ScanResultPage() {
   const activeClass = selectedClass || scan.ranked[0];
   const activeRec =
     recommendations[scan.crop]?.[activeClass.rawClass] || activeClass.recommendation;
+  const gradeEval = evaluateConditionGrade({
+    scan,
+    activeClass,
+    activeRec,
+    planSnapshot,
+  });
 
   const handleDownloadPdf = async () => {
     setDownloadingPdf(true);
@@ -109,9 +117,14 @@ export function ScanResultPage() {
           </button>
           <div>
             <div className="text-xs text-muted">{scan.cropDisplay} · {scan.imageName}</div>
-            <h1 className="font-display text-3xl text-ink">
-              {activeClass.label}
-            </h1>
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="font-display text-3xl text-ink">
+                {activeClass.label}
+              </h1>
+              <span className={`inline-flex items-center gap-1.5 rounded-chip border px-3 py-1 text-xs font-semibold ${gradeEval.meta.badgeClass}`}>
+                Grade {gradeEval.grade} · {gradeEval.meta.title} ({gradeEval.meta.actionWindow})
+              </span>
+            </div>
           </div>
         </div>
 
@@ -159,6 +172,14 @@ export function ScanResultPage() {
           </div>
         </div>
       </div>
+
+      {/* Premium A–E Condition Grading Scale, SHAP Detail & Required Fertilizer Prescription */}
+      <ConditionGradeCard
+        scan={scan}
+        activeClass={activeClass}
+        activeRec={activeRec}
+        planSnapshot={planSnapshot}
+      />
 
       {/* Integrated Land Area, Deficiency Intensity, Fertilizer Options, Price & Order Links */}
       <FieldFertilizerPlanner
@@ -266,17 +287,22 @@ export function ScanResultPage() {
         >
           <LeafMark size={180} />
         </div>
-        <div className="relative space-y-1.5 max-w-2xl">
-          <div className="text-xs font-semibold uppercase tracking-wider text-leaf-50/85">
-            {pdfSettings.brandName || 'Fertileaf AI'} Official Diagnostic Report ·{pdfSettings.watermarkEnabled ? ' Watermarked ' : ' '}2-Page PDF
+        <div className="relative space-y-2 max-w-2xl">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-leaf-50/85">
+            <span>
+              {pdfSettings.brandName || 'Fertileaf AI'} Official Diagnostic Report ·{pdfSettings.watermarkEnabled ? ' Watermarked ' : ' '}2-Page PDF
+            </span>
+            <span className="rounded-chip border border-white/30 bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-white">
+              Condition Grade {gradeEval.grade} · {gradeEval.meta.urgencyLabel}
+            </span>
           </div>
           <h2 className="font-display text-2xl text-white">
             Download complete scan & fertilizer plan report
           </h2>
           <p className="text-xs text-leaf-50/90 leading-relaxed">
-            Includes specimen figures (raw leaf, Grad-CAM++ & IG), ranked confidence breakdown, clinical treatment writing, software provenance, and your exact selected plan
+            Includes A–E condition grading ({gradeEval.grade}: {gradeEval.meta.actionWindow}), SHAP (IG) & Grad-CAM++ figures, sharp condition detail, required fertilizer guide ({gradeEval.fertilizerHeadline}), and selected field order
             {planSnapshot
-              ? ` (${activeClass.label} · ${planSnapshot.areaValue} ${planSnapshot.unit} · ${planSnapshot.intensity} intensity · ${planSnapshot.grandTotalBags} bags · ₹${planSnapshot.grandTotalCost.toLocaleString('en-IN')}).`
+              ? ` (${planSnapshot.areaValue} ${planSnapshot.unit} · ${planSnapshot.intensity} intensity · ${planSnapshot.grandTotalBags} bags · ₹${planSnapshot.grandTotalCost.toLocaleString('en-IN')}).`
               : '.'}
           </p>
         </div>

@@ -8,7 +8,9 @@ import {
   FlaskConical,
   LayoutDashboard,
   LogOut,
+  Pencil,
   Settings,
+  UserCheck,
   Users,
 } from 'lucide-react';
 import { bootstrapBackend } from '@/lib/api';
@@ -30,14 +32,16 @@ export function AdminLayout() {
 
   const admin = users.find((u) => u.id === currentUserId);
   const pendingCount = users.filter((u) => u.status === 'pending').length;
+  const isProfileActive = location.pathname.startsWith('/admin/profile');
 
   const navItems = [
     { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
     { to: '/admin/approvals', label: 'Approvals', icon: CheckSquare, badge: pendingCount },
-    { to: '/admin/users', label: 'Users', icon: Users },
+    { to: '/admin/users', label: 'Farmers & Admins', icon: Users },
     { to: '/admin/workbench', label: 'Crop Workbench', icon: FlaskConical },
     { to: '/admin/catalogue', label: 'Fertilizers & Advice', icon: FileSpreadsheet },
     { to: '/admin/audit', label: 'Audit Log', icon: Activity },
+    { to: '/admin/profile', label: 'My Profile', icon: UserCheck },
     { to: '/admin/settings', label: 'Settings', icon: Settings },
   ];
 
@@ -147,11 +151,27 @@ export function AdminLayout() {
             </div>
           </button>
 
-          <div className="rounded-card border border-line bg-paper p-2 flex items-center justify-between gap-2 shadow-[0_4px_14px_-8px_rgba(16,40,28,0.1)]">
-            <div className="min-w-0 px-1">
-              <div className="text-sm font-semibold text-ink truncate leading-tight">{admin?.name || 'Admin'}</div>
-              <div className="text-[11px] text-muted truncate mt-0.5">{admin?.contact || 'admin@fertileaf.ai'}</div>
-            </div>
+          <div
+            className={`rounded-card border p-1.5 flex items-center justify-between gap-1.5 transition-colors shadow-[0_4px_14px_-8px_rgba(16,40,28,0.1)] ${
+              isProfileActive ? 'border-leaf-500 bg-leaf-50/80' : 'border-line bg-paper'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => navigate('/admin/profile')}
+              title="Open & edit Admin profile"
+              className="flex-1 min-w-0 flex items-center justify-between gap-2 rounded-control p-1.5 text-left hover:bg-mist/60 transition-colors"
+            >
+              <div className="min-w-0">
+                <div className="text-sm font-semibold text-ink truncate leading-tight">
+                  {admin?.name || 'Admin'}
+                </div>
+                <div className="text-[11px] text-muted truncate mt-0.5">
+                  {admin?.contact || 'admin@fertileaf.ai'}
+                </div>
+              </div>
+              <Pencil className="h-3.5 w-3.5 text-muted shrink-0" />
+            </button>
             <button
               type="button"
               onClick={() => {

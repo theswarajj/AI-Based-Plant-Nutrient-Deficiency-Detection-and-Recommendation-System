@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T18:40:01",
+  "generated_at": "2026-12-01T21:01:09",
   "crop": "rice",
   "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
   "results": [
@@ -7,7 +7,7 @@
       "crop": "rice",
       "display_name": "Rice",
       "image": "IMG_3785.JPG",
-      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\FINAL_PROJECT\\INPUT\\rice\\IMG_3785.JPG",
+      "image_path": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\AI-Based Plant Nutrient Deficiency Detection and Recommendation System\\final_project\\INPUT\\rice\\IMG_3785.JPG",
       "model_info": "EffNetV2-S (Single Model) \u2022 384\u00d7384",
       "predicted_class": "Potassium",
       "predicted_label": "Potassium",
@@ -39,9 +39,9 @@
         "severity_note": "K improves disease resistance and grain quality. Critical later."
       },
       "outputs": {
-        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\FINAL_PROJECT\\OUTPUT\\rice\\IMG_3785_dashboard.png",
-        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\FINAL_PROJECT\\OUTPUT\\rice\\IMG_3785_attributions.png",
-        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\FINAL_PROJECT\\OUTPUT\\rice\\IMG_3785_result.txt"
+        "dashboard": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\AI-Based Plant Nutrient Deficiency Detection and Recommendation System\\final_project\\OUTPUT\\rice\\IMG_3785_dashboard.png",
+        "attributions": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\AI-Based Plant Nutrient Deficiency Detection and Recommendation System\\final_project\\OUTPUT\\rice\\IMG_3785_attributions.png",
+        "result_txt": "C:\\Users\\swrjk\\OneDrive\\Desktop\\jyothika\\AI-Based Plant Nutrient Deficiency Detection and Recommendation System\\final_project\\OUTPUT\\rice\\IMG_3785_result.txt"
       }
     }
   ]

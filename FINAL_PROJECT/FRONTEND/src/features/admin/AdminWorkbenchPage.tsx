@@ -14,10 +14,12 @@ import {
 } from 'lucide-react';
 import { CROP_BY_KEY, CROP_LIST } from '@/config/crops';
 import { runCropDiagnosis } from '@/lib/api';
+import { evaluateConditionGrade } from '@/lib/conditionGrade';
 import { inspectLeafPhoto, type ImageQualityReport } from '@/lib/imageCheck';
 import { generateScanReportPdf, type FieldPlanSnapshot } from '@/lib/pdfReport';
 import { formatDateTime } from '@/lib/utils';
 import { useAppStore } from '@/store/useAppStore';
+import { ConditionGradeCard } from '@/features/components/ConditionGradeCard';
 import { ConfidencePanel } from '@/features/components/ConfidencePanel';
 import { FieldFertilizerPlanner } from '@/features/components/FieldFertilizerPlanner';
 import { PageReveal } from '@/features/components/MotionPrimitives';
@@ -224,6 +226,16 @@ export function AdminWorkbenchPage() {
   const inspectedRec =
     activeScan && inspectedClass
       ? recommendations[activeScan.crop]?.[inspectedClass.rawClass] || inspectedClass.recommendation
+      : null;
+  const inspectedGrade =
+    activeScan && inspectedClass && inspectedRec
+      ? evaluateConditionGrade({
+          scan: activeScan,
+          activeClass: inspectedClass,
+          activeRec: inspectedRec,
+          intensity: planSnapshot?.intensity,
+          planSnapshot,
+        })
       : null;
 
   const handleDownloadPdf = async () => {
@@ -587,18 +599,33 @@ export function AdminWorkbenchPage() {
               {/* Field Recommendation Readout for Selected Rank */}
               {inspectedClass && inspectedRec && (
                 <div className="rounded-card border border-line bg-paper p-5 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-display text-lg text-ink">
                       Guidance · {inspectedClass.label}
                     </h3>
-                    <span className="text-xs font-semibold text-leaf-700 tabular-nums">
-                      {(inspectedClass.confidence * 100).toFixed(1)}%
-                    </span>
+                    <div className="flex items-center gap-2">
+                      {inspectedGrade && (
+                        <span
+                          className={`inline-flex items-center rounded-pill border px-2.5 py-0.5 text-[11px] font-semibold ${inspectedGrade.meta.badgeClass}`}
+                        >
+                          Grade {inspectedGrade.grade} · {inspectedGrade.meta.urgencyLabel}
+                        </span>
+                      )}
+                      <span className="text-xs font-semibold text-leaf-700 tabular-nums">
+                        {(inspectedClass.confidence * 100).toFixed(1)}%
+                      </span>
+                    </div>
                   </div>
                   <div className="text-xs text-muted space-y-2">
                     <div>
                       <strong className="text-ink">Region:</strong> {inspectedRec.region}
                     </div>
+                    {inspectedGrade && (
+                      <div className="text-[11px] text-ink">
+                        <strong>Action window:</strong> {inspectedGrade.meta.actionWindow} ·{' '}
+                        <strong>Fertilizers:</strong> {inspectedGrade.fertilizerHeadline}
+                      </div>
+                    )}
                     <div className="rounded-control border border-leaf-200 bg-leaf-50/80 p-3 text-leaf-900">
                       <strong className="block text-xs mb-0.5">Recommended action</strong>
                       {inspectedRec.action}
@@ -629,6 +656,16 @@ export function AdminWorkbenchPage() {
           {/* Interactive Land Area, Intensity & Fertilizer Quantity Checker */}
           {inspectedClass && (
             <>
+              {inspectedRec && (
+                <ConditionGradeCard
+                  scan={activeScan}
+                  activeClass={inspectedClass}
+                  activeRec={inspectedRec}
+                  intensity={planSnapshot?.intensity}
+                  planSnapshot={planSnapshot}
+                />
+              )}
+
               <FieldFertilizerPlanner
                 scan={activeScan}
                 activeClass={inspectedClass}
@@ -643,18 +680,26 @@ export function AdminWorkbenchPage() {
                 >
                   <LeafMark size={180} />
                 </div>
-                <div className="relative space-y-1.5 max-w-2xl">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-leaf-50/85">
-                    {pdfSettings.brandName || 'Fertileaf AI'} Official Diagnostic Report ·
-                    {pdfSettings.watermarkEnabled ? ' Watermarked ' : ' '}2-Page PDF
+                <div className="relative space-y-2 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-leaf-50/85">
+                    <span>
+                      {pdfSettings.brandName || 'Fertileaf AI'} Official Diagnostic Report ·
+                      {pdfSettings.watermarkEnabled ? ' Watermarked ' : ' '}2-Page PDF
+                    </span>
+                    {inspectedGrade && (
+                      <span className="inline-flex items-center rounded-pill bg-white/15 px-2.5 py-0.5 text-[11px] font-bold tracking-normal text-white">
+                        Grade {inspectedGrade.grade} · {inspectedGrade.meta.title} ({inspectedGrade.meta.urgencyLabel})
+                      </span>
+                    )}
                   </div>
                   <h2 className="font-display text-2xl text-white">
-                    Download complete scan & fertilizer plan report
+                    Download complete scan, condition grade & fertilizer report
                   </h2>
                   <p className="text-xs text-leaf-50/90 leading-relaxed">
-                    Includes specimen figures (raw leaf, Grad-CAM++ & IG), ranked confidence breakdown, clinical treatment writing, software details, and selected fertilizer plan
+                    Includes the A–E Condition & Urgency Grade scale{inspectedGrade ? ` (Grade ${inspectedGrade.grade} · ${inspectedGrade.meta.actionWindow})` : ''}, SHAP (Integrated Gradients) & Grad-CAM++ specimen figures, ranked confidence breakdown, clinical writing, and condition-matched fertilizers
+                    {inspectedGrade ? ` (${inspectedGrade.fertilizerHeadline})` : ''}
                     {planSnapshot
-                      ? ` (${inspectedClass.label} · ${planSnapshot.areaValue} ${planSnapshot.unit} · ${planSnapshot.intensity} intensity · ${planSnapshot.grandTotalBags} bags · ₹${planSnapshot.grandTotalCost.toLocaleString('en-IN')}).`
+                      ? ` — ${inspectedClass.label} · ${planSnapshot.areaValue} ${planSnapshot.unit} · ${planSnapshot.intensity} intensity · ${planSnapshot.grandTotalBags} bags · ₹${planSnapshot.grandTotalCost.toLocaleString('en-IN')}.`
                       : '.'}
                   </p>
                 </div>

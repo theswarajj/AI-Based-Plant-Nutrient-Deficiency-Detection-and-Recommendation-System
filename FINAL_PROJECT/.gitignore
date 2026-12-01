@@ -1,0 +1,62 @@
+# ==============================================================================
+#  Fertileaf AI (FINAL_PROJECT) — GitHub & GitHub Desktop Ignore Rules
+# ==============================================================================
+
+# Large PyTorch / timm Checkpoints (40 MB - 189 MB each; exceeds GitHub 100 MB limit)
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.ckpt
+*.bin
+*.h5
+cv_report.json
+
+# Keep checkpoint folder label manifests tracked while hiding heavy model folders if desired
+# (Weight binaries in models_*, model_tomato/, trained_model_* are already ignored above)
+
+# Python Virtual Environments & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+venv/
+.venv/
+env/
+ENV/
+pip-wheel-metadata/
+
+# Node.js / React / Vite / TypeScript (FRONTEND/)
+node_modules/
+FRONTEND/node_modules/
+FRONTEND/dist/
+dist/
+build/
+FRONTEND/*.tsbuildinfo
+*.tsbuildinfo
+.vite/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Generated Runtime Outputs & Local Persistence State
+# Curated documentation samples live inside assets/ instead of OUTPUT/
+OUTPUT/
+.web_scans/
+harita_backend_state.json
+*.log
+
+# Raw & Processed Image Datasets (kept local)
+DATASET/
+processed/
+
+# IDE, OS & Environment Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.local
+.env.*.local

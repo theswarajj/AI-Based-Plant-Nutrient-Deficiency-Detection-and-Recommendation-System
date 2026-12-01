@@ -1,6 +1,7 @@
 import type { AreaUnit } from '@/config/units';
 import type { DeficiencyIntensity } from '@/features/calculator/plan';
 import { FERTILEAF_LOGO_DATA_URL } from '@/assets/fertileafLogo';
+import { evaluateConditionGrade } from '@/lib/conditionGrade';
 import type {
   CropConfig,
   DoseSchedule,
@@ -431,6 +432,12 @@ export async function generateScanReportPdf(input: PdfReportInput): Promise<{ bl
     ...FALLBACK_PDF_SETTINGS,
     ...(input.pdfSettings ?? {}),
   };
+  const gradeEval = evaluateConditionGrade({
+    scan,
+    activeClass,
+    activeRec,
+    planSnapshot,
+  });
   const [origImg, overlayImg, heatmapImg, igImg, logoImg] = await Promise.all([
     loadImage(scan.originalUrl),
     loadImage(scan.gradcamOverlayUrl),
@@ -447,62 +454,62 @@ export async function generateScanReportPdf(input: PdfReportInput): Promise<{ bl
   });
 
   // =========================================================================
-  // PAGE 1 — EXECUTIVE DIAGNOSIS, SPECIMEN FIGURES & RANKED CONFIDENCE
+  // PAGE 1 — EXECUTIVE DIAGNOSIS, A–E GRADING, FIGURES & RANKED CONFIDENCE
   // =========================================================================
   const [c1, ctx1] = createA4Canvas();
-  let y = 80;
+  let y = 70;
 
   // Brand & Software Details Header Banner
-  const hdrGrad = ctx1.createLinearGradient(margin, y, margin + contentW, y + 190);
+  const hdrGrad = ctx1.createLinearGradient(margin, y, margin + contentW, y + 182);
   hdrGrad.addColorStop(0, '#15613C');
   hdrGrad.addColorStop(1, '#1B7A4C');
-  drawRoundedRect(ctx1, margin, y, contentW, 192, 24);
+  drawRoundedRect(ctx1, margin, y, contentW, 182, 24);
   ctx1.fillStyle = hdrGrad;
   ctx1.fill();
 
   // Logo icon tile inside header
-  drawRoundedRect(ctx1, margin + 36, y + 36, 78, 78, 18);
+  drawRoundedRect(ctx1, margin + 36, y + 32, 76, 76, 18);
   ctx1.fillStyle = 'rgba(255,255,255,0.92)';
   ctx1.fill();
   if (logoImg) {
-    drawImageContain(ctx1, logoImg, margin + 42, y + 42, 66, 66, 1);
+    drawImageContain(ctx1, logoImg, margin + 42, y + 38, 64, 64, 1);
   } else {
-    drawLeafLogo(ctx1, margin + 75, y + 75, 48, '#15613C', 3.4);
+    drawLeafLogo(ctx1, margin + 74, y + 70, 48, '#15613C', 3.4);
   }
 
   ctx1.fillStyle = '#FFFFFF';
-  ctx1.font = '600 50px Fraunces, Georgia, serif';
-  ctx1.fillText(pdfCfg.brandName || 'Fertileaf AI', margin + 134, y + 82);
+  ctx1.font = '600 48px Fraunces, Georgia, serif';
+  ctx1.fillText(pdfCfg.brandName || 'Fertileaf AI', margin + 132, y + 76);
 
   ctx1.fillStyle = '#D9EFE2';
-  ctx1.font = '500 24px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.font = '500 23px "Hanken Grotesk", system-ui, sans-serif';
   ctx1.fillText(
     pdfCfg.reportSubtitle || FALLBACK_PDF_SETTINGS.reportSubtitle,
-    margin + 134,
-    y + 120,
+    margin + 132,
+    y + 114,
   );
 
   ctx1.fillStyle = 'rgba(255,255,255,0.85)';
-  ctx1.font = '400 20px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.font = '400 19px "Hanken Grotesk", system-ui, sans-serif';
   ctx1.fillText(
     `Software: ${pdfCfg.softwareDetails || FALLBACK_PDF_SETTINGS.softwareDetails} · ${cropCfg.architectureLabel}`,
     margin + 36,
-    y + 166,
+    y + 158,
   );
 
   ctx1.textAlign = 'right';
   ctx1.fillStyle = '#FFFFFF';
-  ctx1.font = '600 22px "Hanken Grotesk", system-ui, sans-serif';
-  ctx1.fillText(`Report ID: ${scan.scanId}`, PAGE_W - margin - 36, y + 74);
+  ctx1.font = '600 21px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.fillText(`Report ID: ${scan.scanId}`, PAGE_W - margin - 36, y + 68);
   ctx1.fillStyle = '#D9EFE2';
-  ctx1.font = '400 20px "Hanken Grotesk", system-ui, sans-serif';
-  ctx1.fillText(`Generated: ${reportDate}`, PAGE_W - margin - 36, y + 108);
+  ctx1.font = '400 19px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.fillText(`Generated: ${reportDate}`, PAGE_W - margin - 36, y + 102);
   ctx1.textAlign = 'left';
 
-  y += 222;
+  y += 206;
 
   // Farmer & Specimen Identity Strip
-  drawRoundedRect(ctx1, margin, y, contentW, 118, 18);
+  drawRoundedRect(ctx1, margin, y, contentW, 110, 18);
   ctx1.fillStyle = '#F5F9F6';
   ctx1.fill();
   ctx1.strokeStyle = '#DCE8E0';
@@ -521,23 +528,23 @@ export async function generateScanReportPdf(input: PdfReportInput): Promise<{ bl
     if (i > 0) {
       ctx1.strokeStyle = '#DCE8E0';
       ctx1.beginPath();
-      ctx1.moveTo(margin + i * metaColW, y + 20);
-      ctx1.lineTo(margin + i * metaColW, y + 98);
+      ctx1.moveTo(margin + i * metaColW, y + 18);
+      ctx1.lineTo(margin + i * metaColW, y + 92);
       ctx1.stroke();
     }
     ctx1.fillStyle = '#51645A';
-    ctx1.font = '700 17px "Hanken Grotesk", system-ui, sans-serif';
-    ctx1.fillText(mc.label, cx, y + 42);
+    ctx1.font = '700 16px "Hanken Grotesk", system-ui, sans-serif';
+    ctx1.fillText(mc.label, cx, y + 38);
     ctx1.fillStyle = '#10281C';
-    ctx1.font = '600 22px "Hanken Grotesk", system-ui, sans-serif';
+    ctx1.font = '600 21px "Hanken Grotesk", system-ui, sans-serif';
     const valText = wrapLines(ctx1, mc.val, metaColW - 38)[0];
-    ctx1.fillText(valText, cx, y + 82);
+    ctx1.fillText(valText, cx, y + 76);
   });
 
-  y += 148;
+  y += 134;
 
-  // Selected Diagnosis Verdict Card
-  drawRoundedRect(ctx1, margin, y, contentW, 186, 20);
+  // Selected Diagnosis Verdict Card (with Condition Grade Badge + Model Confidence)
+  drawRoundedRect(ctx1, margin, y, contentW, 174, 20);
   ctx1.fillStyle = '#EEF7F1';
   ctx1.fill();
   ctx1.strokeStyle = '#B3DDC2';
@@ -546,44 +553,168 @@ export async function generateScanReportPdf(input: PdfReportInput): Promise<{ bl
 
   const activeRankIdx = Math.max(0, scan.ranked.findIndex((r) => r.rawClass === activeClass.rawClass));
   ctx1.fillStyle = '#15613C';
-  ctx1.font = '700 20px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.font = '700 19px "Hanken Grotesk", system-ui, sans-serif';
   ctx1.fillText(
-    `SELECTED DIAGNOSIS (RANK #${activeRankIdx + 1}) · ${planSnapshot ? planSnapshot.intensity.toUpperCase() + ' INTENSITY' : scan.gradcamFocus.focus_type.toUpperCase()}`,
+    `SELECTED DIAGNOSIS (RANK #${activeRankIdx + 1}) · ${gradeEval.effectiveIntensity.toUpperCase()} INTENSITY · ${gradeEval.meta.urgencyLabel.toUpperCase()}`,
     margin + 32,
-    y + 48,
+    y + 44,
   );
 
   ctx1.fillStyle = '#10281C';
-  ctx1.font = '600 46px Fraunces, Georgia, serif';
-  ctx1.fillText(activeClass.label, margin + 32, y + 108);
+  ctx1.font = '600 44px Fraunces, Georgia, serif';
+  ctx1.fillText(wrapLines(ctx1, activeClass.label, contentW - 560)[0], margin + 32, y + 102);
 
-  const focusSummary = `Attention Zone: ${scan.gradcamFocus.zone} (${scan.gradcamFocus.coverage_pct.toFixed(1)}% leaf area · ${scan.gradcamFocus.focus_type}) · Ensemble Agreement: ${scan.agreement}`;
+  const focusSummary = `Attention Zone: ${scan.gradcamFocus.zone} (${scan.gradcamFocus.coverage_pct.toFixed(1)}% leaf area · ${scan.gradcamFocus.focus_type}) · Agreement: ${scan.agreement}`;
   ctx1.fillStyle = '#51645A';
-  ctx1.font = '500 21px "Hanken Grotesk", system-ui, sans-serif';
-  ctx1.fillText(focusSummary, margin + 32, y + 150);
+  ctx1.font = '500 20px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.fillText(focusSummary, margin + 32, y + 142);
 
-  // Right confidence pill inside verdict card
-  drawRoundedRect(ctx1, PAGE_W - margin - 290, y + 26, 258, 134, 16);
+  // Right Grade Badge inside verdict card
+  const gBoxX = PAGE_W - margin - 498;
+  drawRoundedRect(ctx1, gBoxX, y + 22, 210, 130, 16);
+  ctx1.fillStyle = gradeEval.meta.hexColor;
+  ctx1.fill();
+  ctx1.fillStyle = 'rgba(255,255,255,0.88)';
+  ctx1.font = '700 17px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.textAlign = 'center';
+  ctx1.fillText('CONDITION GRADE', gBoxX + 105, y + 52);
+  ctx1.fillStyle = '#FFFFFF';
+  ctx1.font = '600 56px Fraunces, Georgia, serif';
+  ctx1.fillText(gradeEval.grade, gBoxX + 105, y + 112);
+  ctx1.font = '600 16px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.fillText(`${gradeEval.meta.shortLabel} · ${gradeEval.healthScore}/100`, gBoxX + 105, y + 138);
+
+  // Right Confidence pill inside verdict card
+  const cBoxX = PAGE_W - margin - 270;
+  drawRoundedRect(ctx1, cBoxX, y + 22, 238, 130, 16);
   ctx1.fillStyle = '#FFFFFF';
   ctx1.fill();
   ctx1.strokeStyle = '#B3DDC2';
   ctx1.stroke();
   ctx1.fillStyle = '#51645A';
-  ctx1.font = '600 19px "Hanken Grotesk", system-ui, sans-serif';
-  ctx1.textAlign = 'center';
-  ctx1.fillText('Model Confidence', PAGE_W - margin - 161, y + 62);
+  ctx1.font = '600 18px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.fillText('Model Confidence', cBoxX + 119, y + 54);
   ctx1.fillStyle = '#1B7A4C';
-  ctx1.font = '600 56px Fraunces, Georgia, serif';
-  ctx1.fillText(`${(activeClass.confidence * 100).toFixed(1)}%`, PAGE_W - margin - 161, y + 128);
+  ctx1.font = '600 52px Fraunces, Georgia, serif';
+  ctx1.fillText(`${(activeClass.confidence * 100).toFixed(1)}%`, cBoxX + 119, y + 118);
   ctx1.textAlign = 'left';
 
-  y += 222;
+  y += 198;
+
+  // Premium A–E Condition Grading Scale & SHAP / Fertilizer Brief Card
+  const gradeCardH = 294;
+  drawRoundedRect(ctx1, margin, y, contentW, gradeCardH, 20);
+  ctx1.fillStyle = '#FFFFFF';
+  ctx1.fill();
+  ctx1.strokeStyle = '#DCE8E0';
+  ctx1.lineWidth = 2;
+  ctx1.stroke();
+
+  ctx1.fillStyle = '#10281C';
+  ctx1.font = '700 21px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.fillText('Leaf Condition Grading Scale (A Best Condition → E Urgent / Worst)', margin + 28, y + 40);
+
+  // Action Window pill on top right of grading card
+  const winPillW = 340;
+  drawRoundedRect(ctx1, PAGE_W - margin - winPillW - 24, y + 16, winPillW, 34, 17);
+  ctx1.fillStyle = gradeEval.meta.hexBg;
+  ctx1.fill();
+  ctx1.strokeStyle = gradeEval.meta.hexBorder;
+  ctx1.lineWidth = 1.5;
+  ctx1.stroke();
+  ctx1.fillStyle = gradeEval.meta.hexColor;
+  ctx1.font = '700 17px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.textAlign = 'center';
+  ctx1.fillText(
+    `Grade ${gradeEval.grade} · ${gradeEval.meta.actionWindow}`,
+    PAGE_W - margin - winPillW / 2 - 24,
+    y + 39,
+  );
+  ctx1.textAlign = 'left';
+
+  // 5 Segmented A..E Grade Tiles
+  const tileGap = 14;
+  const tileW = (contentW - 56 - tileGap * 4) / 5;
+  const tileY = y + 62;
+  const tileH = 88;
+  gradeEval.scale.forEach((step, idx) => {
+    const tx = margin + 28 + idx * (tileW + tileGap);
+    const isActive = step.grade === gradeEval.grade;
+    drawRoundedRect(ctx1, tx, tileY, tileW, tileH, 12);
+    ctx1.fillStyle = isActive ? step.hexColor : '#F5F9F6';
+    ctx1.fill();
+    ctx1.strokeStyle = isActive ? step.hexColor : '#DCE8E0';
+    ctx1.lineWidth = isActive ? 3 : 1.5;
+    ctx1.stroke();
+
+    ctx1.fillStyle = isActive ? '#FFFFFF' : '#10281C';
+    ctx1.font = '600 32px Fraunces, Georgia, serif';
+    ctx1.fillText(step.grade, tx + 16, tileY + 38);
+
+    ctx1.fillStyle = isActive ? 'rgba(255,255,255,0.92)' : '#51645A';
+    ctx1.font = '700 15px "Hanken Grotesk", system-ui, sans-serif';
+    ctx1.textAlign = 'right';
+    ctx1.fillText(step.shortLabel.toUpperCase(), tx + tileW - 14, tileY + 34);
+    ctx1.textAlign = 'left';
+
+    ctx1.fillStyle = isActive ? '#FFFFFF' : '#10281C';
+    ctx1.font = '600 16px "Hanken Grotesk", system-ui, sans-serif';
+    ctx1.fillText(step.urgencyLabel, tx + 16, tileY + 64);
+
+    ctx1.fillStyle = isActive ? 'rgba(255,255,255,0.85)' : '#51645A';
+    ctx1.font = '400 14px "Hanken Grotesk", system-ui, sans-serif';
+    ctx1.fillText(wrapLines(ctx1, step.actionWindow, tileW - 28)[0], tx + 16, tileY + 82);
+  });
+
+  // Two-column sharp Condition / SHAP summary & Fertilizer Needed Strip
+  const subBoxY = tileY + tileH + 16;
+  const subBoxH = 112;
+  const subBoxW = (contentW - 72) / 2;
+
+  // Left: Sharp Condition & SHAP (IG) Evidence
+  drawRoundedRect(ctx1, margin + 28, subBoxY, subBoxW, subBoxH, 12);
+  ctx1.fillStyle = '#F5F9F6';
+  ctx1.fill();
+  ctx1.strokeStyle = '#DCE8E0';
+  ctx1.lineWidth = 1.5;
+  ctx1.stroke();
+  ctx1.fillStyle = '#15613C';
+  ctx1.font = '700 16px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.fillText('SHAP (IG) & SHARP CONDITION DETAIL', margin + 44, subBoxY + 26);
+  ctx1.fillStyle = '#10281C';
+  ctx1.font = '400 17px "Hanken Grotesk", system-ui, sans-serif';
+  wrapLines(ctx1, `${gradeEval.sharpSummary} ${gradeEval.shapEvidence}`, subBoxW - 32)
+    .slice(0, 3)
+    .forEach((ln, idx) => {
+      ctx1.fillText(ln, margin + 44, subBoxY + 52 + idx * 22);
+    });
+
+  // Right: Fertilizers Needed for Condition & Grade
+  const rightBoxX = margin + 28 + subBoxW + 16;
+  drawRoundedRect(ctx1, rightBoxX, subBoxY, subBoxW, subBoxH, 12);
+  ctx1.fillStyle = gradeEval.meta.hexBg;
+  ctx1.fill();
+  ctx1.strokeStyle = gradeEval.meta.hexBorder;
+  ctx1.lineWidth = 1.5;
+  ctx1.stroke();
+  ctx1.fillStyle = gradeEval.meta.hexColor;
+  ctx1.font = '700 16px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.fillText(`FERTILIZER NEEDED (GRADE ${gradeEval.grade} · ${activeClass.label.toUpperCase()})`, rightBoxX + 16, subBoxY + 26);
+  ctx1.fillStyle = '#10281C';
+  ctx1.font = '600 17px "Hanken Grotesk", system-ui, sans-serif';
+  wrapLines(ctx1, `${gradeEval.fertilizerHeadline}. ${activeRec.action}`, subBoxW - 32)
+    .slice(0, 3)
+    .forEach((ln, idx) => {
+      ctx1.fillText(ln, rightBoxX + 16, subBoxY + 52 + idx * 22);
+    });
+
+  y += gradeCardH + 28;
 
   // Visual Specimen Figures Section
   ctx1.fillStyle = '#10281C';
-  ctx1.font = '600 32px Fraunces, Georgia, serif';
-  ctx1.fillText('Diagnostic Specimen Figures', margin, y + 10);
-  y += 34;
+  ctx1.font = '600 30px Fraunces, Georgia, serif';
+  ctx1.fillText('Diagnostic Specimen Figures', margin, y + 6);
+  y += 26;
 
   const figures: { title: string; caption: string; render: (fx: number, fy: number, fw: number, fh: number) => void }[] = [
     {
@@ -635,8 +766,8 @@ export async function generateScanReportPdf(input: PdfReportInput): Promise<{ bl
 
   const figGap = 28;
   const figCardW = (contentW - figGap * (figures.length - 1)) / figures.length;
-  const figImgH = figures.length === 3 ? 310 : 370;
-  const figCardH = figImgH + 92;
+  const figImgH = figures.length === 3 ? 255 : 290;
+  const figCardH = figImgH + 86;
 
   figures.forEach((fig, idx) => {
     const fx = margin + idx * (figCardW + figGap);
@@ -658,24 +789,25 @@ export async function generateScanReportPdf(input: PdfReportInput): Promise<{ bl
     ctx1.restore();
 
     ctx1.fillStyle = '#10281C';
-    ctx1.font = '600 21px "Hanken Grotesk", system-ui, sans-serif';
-    ctx1.fillText(fig.title, fx + 18, y + figImgH + 46);
+    ctx1.font = '600 20px "Hanken Grotesk", system-ui, sans-serif';
+    ctx1.fillText(fig.title, fx + 18, y + figImgH + 44);
 
     ctx1.fillStyle = '#51645A';
-    ctx1.font = '400 18px "Hanken Grotesk", system-ui, sans-serif';
-    ctx1.fillText(wrapLines(ctx1, fig.caption, figCardW - 36)[0], fx + 18, y + figImgH + 74);
+    ctx1.font = '400 17px "Hanken Grotesk", system-ui, sans-serif';
+    ctx1.fillText(wrapLines(ctx1, fig.caption, figCardW - 36)[0], fx + 18, y + figImgH + 70);
   });
 
-  y += figCardH + 46;
+  y += figCardH + 34;
 
   // Ranked Confidence Breakdown Table
   ctx1.fillStyle = '#10281C';
-  ctx1.font = '600 32px Fraunces, Georgia, serif';
+  ctx1.font = '600 30px Fraunces, Georgia, serif';
   ctx1.fillText('Ranked Confidence Breakdown', margin, y);
-  y += 24;
+  y += 22;
 
   const shownRanks = scan.ranked.slice(0, 6);
-  const rankTableH = 66 + shownRanks.length * 64;
+  const rankRowH = 56;
+  const rankTableH = 58 + shownRanks.length * rankRowH;
   drawRoundedRect(ctx1, margin, y, contentW, rankTableH, 18);
   ctx1.fillStyle = '#FFFFFF';
   ctx1.fill();
@@ -685,23 +817,23 @@ export async function generateScanReportPdf(input: PdfReportInput): Promise<{ bl
 
   // Table header
   ctx1.fillStyle = '#F5F9F6';
-  drawRoundedRect(ctx1, margin + 2, y + 2, contentW - 4, 54, 16);
+  drawRoundedRect(ctx1, margin + 2, y + 2, contentW - 4, 50, 16);
   ctx1.fill();
   ctx1.fillStyle = '#51645A';
-  ctx1.font = '700 18px "Hanken Grotesk", system-ui, sans-serif';
-  ctx1.fillText('RANK', margin + 28, y + 36);
-  ctx1.fillText('CONDITION CLASS', margin + 140, y + 36);
-  ctx1.fillText('RELATIVE EVIDENCE', margin + 680, y + 36);
+  ctx1.font = '700 17px "Hanken Grotesk", system-ui, sans-serif';
+  ctx1.fillText('RANK', margin + 28, y + 34);
+  ctx1.fillText('CONDITION CLASS', margin + 140, y + 34);
+  ctx1.fillText('RELATIVE EVIDENCE', margin + 680, y + 34);
   ctx1.textAlign = 'right';
-  ctx1.fillText('CONFIDENCE', PAGE_W - margin - 28, y + 36);
+  ctx1.fillText('CONFIDENCE', PAGE_W - margin - 28, y + 34);
   ctx1.textAlign = 'left';
 
   shownRanks.forEach((item, idx) => {
-    const ry = y + 58 + idx * 64;
+    const ry = y + 54 + idx * rankRowH;
     const isSel = item.rawClass === activeClass.rawClass;
     if (isSel) {
       ctx1.fillStyle = '#EEF7F1';
-      ctx1.fillRect(margin + 4, ry + 2, contentW - 8, 58);
+      ctx1.fillRect(margin + 4, ry + 2, contentW - 8, rankRowH - 6);
     }
     if (idx > 0) {
       ctx1.strokeStyle = '#E8F0EB';
@@ -712,28 +844,28 @@ export async function generateScanReportPdf(input: PdfReportInput): Promise<{ bl
     }
 
     ctx1.fillStyle = isSel ? '#15613C' : '#51645A';
-    ctx1.font = '700 22px "Hanken Grotesk", system-ui, sans-serif';
-    ctx1.fillText(`#${idx + 1}`, margin + 32, ry + 39);
+    ctx1.font = '700 21px "Hanken Grotesk", system-ui, sans-serif';
+    ctx1.fillText(`#${idx + 1}`, margin + 32, ry + 35);
 
     ctx1.fillStyle = '#10281C';
-    ctx1.font = isSel ? '700 22px "Hanken Grotesk", system-ui, sans-serif' : '500 22px "Hanken Grotesk", system-ui, sans-serif';
-    ctx1.fillText(item.label + (isSel ? '  (Selected)' : ''), margin + 140, ry + 39);
+    ctx1.font = isSel ? '700 21px "Hanken Grotesk", system-ui, sans-serif' : '500 21px "Hanken Grotesk", system-ui, sans-serif';
+    ctx1.fillText(item.label + (isSel ? '  (Selected)' : ''), margin + 140, ry + 35);
 
     // Bar
     const barX = margin + 680;
     const barW = 480;
-    drawRoundedRect(ctx1, barX, ry + 22, barW, 18, 9);
+    drawRoundedRect(ctx1, barX, ry + 19, barW, 17, 8);
     ctx1.fillStyle = '#EAF1EC';
     ctx1.fill();
     const fillW = Math.max(16, barW * item.confidence);
-    drawRoundedRect(ctx1, barX, ry + 22, fillW, 18, 9);
+    drawRoundedRect(ctx1, barX, ry + 19, fillW, 17, 8);
     ctx1.fillStyle = isSel ? '#1B7A4C' : item.confidence >= 0.25 ? '#E3A008' : '#73BA91';
     ctx1.fill();
 
     ctx1.textAlign = 'right';
     ctx1.fillStyle = isSel ? '#15613C' : '#10281C';
-    ctx1.font = '700 23px "Hanken Grotesk", system-ui, sans-serif';
-    ctx1.fillText(`${(item.confidence * 100).toFixed(1)}%`, PAGE_W - margin - 28, ry + 39);
+    ctx1.font = '700 22px "Hanken Grotesk", system-ui, sans-serif';
+    ctx1.fillText(`${(item.confidence * 100).toFixed(1)}%`, PAGE_W - margin - 28, ry + 35);
     ctx1.textAlign = 'left';
   });
 
@@ -745,45 +877,72 @@ export async function generateScanReportPdf(input: PdfReportInput): Promise<{ bl
   // =========================================================================
   const [c2, ctx2] = createA4Canvas();
   const page2Links: PdfLinkAnnotation[] = [];
-  y = 80;
+  y = 70;
 
   // Compact Page 2 Header
-  const hdr2 = ctx2.createLinearGradient(margin, y, margin + contentW, y + 116);
+  const hdr2 = ctx2.createLinearGradient(margin, y, margin + contentW, y + 112);
   hdr2.addColorStop(0, '#15613C');
   hdr2.addColorStop(1, '#1B7A4C');
-  drawRoundedRect(ctx2, margin, y, contentW, 116, 20);
+  drawRoundedRect(ctx2, margin, y, contentW, 112, 20);
   ctx2.fillStyle = hdr2;
   ctx2.fill();
 
-  drawRoundedRect(ctx2, margin + 28, y + 26, 64, 64, 14);
+  drawRoundedRect(ctx2, margin + 28, y + 24, 64, 64, 14);
   ctx2.fillStyle = 'rgba(255,255,255,0.92)';
   ctx2.fill();
   if (logoImg) {
-    drawImageContain(ctx2, logoImg, margin + 33, y + 31, 54, 54, 1);
+    drawImageContain(ctx2, logoImg, margin + 33, y + 29, 54, 54, 1);
   } else {
-    drawLeafLogo(ctx2, margin + 60, y + 58, 42, '#15613C', 3.2);
+    drawLeafLogo(ctx2, margin + 60, y + 56, 42, '#15613C', 3.2);
   }
   ctx2.fillStyle = '#FFFFFF';
-  ctx2.font = '600 36px Fraunces, Georgia, serif';
-  ctx2.fillText('Agronomic Treatment & Fertilizer Order Plan', margin + 112, y + 60);
+  ctx2.font = '600 34px Fraunces, Georgia, serif';
+  ctx2.fillText('Agronomic Treatment & Fertilizer Order Plan', margin + 112, y + 58);
   ctx2.fillStyle = '#D9EFE2';
-  ctx2.font = '500 20px "Hanken Grotesk", system-ui, sans-serif';
-  ctx2.fillText(`${pdfCfg.brandName || 'Fertileaf AI'} · ${scan.cropDisplay} · ${activeClass.label} · ${farmerName}`, margin + 112, y + 94);
+  ctx2.font = '500 19px "Hanken Grotesk", system-ui, sans-serif';
+  ctx2.fillText(
+    `${pdfCfg.brandName || 'Fertileaf AI'} · ${scan.cropDisplay} · ${activeClass.label} · Grade ${gradeEval.grade} (${gradeEval.meta.urgencyLabel}) · ${farmerName}`,
+    margin + 112,
+    y + 90,
+  );
 
-  y += 150;
+  y += 140;
 
-  // Detailed Clinical Writing Card
+  // Detailed Clinical Writing, SHAP Evidence & Condition Fertilizer Guide Card
   ctx2.fillStyle = '#10281C';
-  ctx2.font = '600 32px Fraunces, Georgia, serif';
-  ctx2.fillText('Clinical Symptoms & Agronomic Guidance', margin, y);
-  y += 24;
+  ctx2.font = '600 30px Fraunces, Georgia, serif';
+  ctx2.fillText('Condition Diagnosis, SHAP Detail & Required Fertilizers', margin, y);
 
-  ctx2.font = '400 22px "Hanken Grotesk", system-ui, sans-serif';
+  // Colored Grade Pill on right of Page 2 section title (auto-sized so text never clips)
+  const p2PillText = `Grade ${gradeEval.grade} · ${gradeEval.meta.title} · ${gradeEval.meta.urgencyLabel}`;
+  ctx2.font = '700 17px "Hanken Grotesk", system-ui, sans-serif';
+  const p2PillW = Math.max(290, Math.min(470, ctx2.measureText(p2PillText).width + 38));
+  drawRoundedRect(ctx2, PAGE_W - margin - p2PillW, y - 30, p2PillW, 38, 19);
+  ctx2.fillStyle = gradeEval.meta.hexColor;
+  ctx2.fill();
+  ctx2.fillStyle = '#FFFFFF';
+  ctx2.textAlign = 'center';
+  ctx2.fillText(p2PillText, PAGE_W - margin - p2PillW / 2, y - 5);
+  ctx2.textAlign = 'left';
+
+  y += 22;
+
+  ctx2.font = '400 20px "Hanken Grotesk", system-ui, sans-serif';
+  const shapLines = wrapLines(ctx2, gradeEval.shapEvidence, contentW - 64).slice(0, 2);
   const descLines = wrapLines(ctx2, activeRec.description, contentW - 64);
+  const fertRows = gradeEval.fertilizersNeeded.slice(0, 3);
   const actionLines = wrapLines(ctx2, activeRec.action, contentW - 104);
   const noteLines = wrapLines(ctx2, `${activeRec.severity_note}${scan.modelNote ? ` · Scope: ${scan.modelNote}` : ''}`, contentW - 64);
 
-  const guidanceH = 148 + descLines.length * 30 + actionLines.length * 32 + noteLines.length * 28 + 70;
+  const guidanceH =
+    158 +
+    shapLines.length * 26 +
+    descLines.length * 27 +
+    (fertRows.length > 0 ? 26 + fertRows.length * 46 : 0) +
+    actionLines.length * 28 +
+    noteLines.length * 26 +
+    64;
+
   drawRoundedRect(ctx2, margin, y, contentW, guidanceH, 20);
   ctx2.fillStyle = '#FFFFFF';
   ctx2.fill();
@@ -791,61 +950,97 @@ export async function generateScanReportPdf(input: PdfReportInput): Promise<{ bl
   ctx2.lineWidth = 2;
   ctx2.stroke();
 
-  let gy = y + 42;
+  let gy = y + 36;
   ctx2.fillStyle = '#51645A';
-  ctx2.font = '700 18px "Hanken Grotesk", system-ui, sans-serif';
-  ctx2.fillText('AFFECTED LEAF REGION', margin + 32, gy);
+  ctx2.font = '700 16px "Hanken Grotesk", system-ui, sans-serif';
+  ctx2.fillText('AFFECTED LEAF REGION & SHAP (IG) EVIDENCE', margin + 32, gy);
   ctx2.fillStyle = '#10281C';
-  ctx2.font = '600 23px "Hanken Grotesk", system-ui, sans-serif';
-  ctx2.fillText(activeRec.region, margin + 32, gy + 32);
-  gy += 74;
+  ctx2.font = '600 21px "Hanken Grotesk", system-ui, sans-serif';
+  ctx2.fillText(
+    `${activeRec.region}  ·  ${scan.gradcamFocus.coverage_pct.toFixed(1)}% area (${scan.gradcamFocus.zone} · ${scan.gradcamFocus.focus_type})`,
+    margin + 32,
+    gy + 28,
+  );
+  gy += 54;
+  ctx2.fillStyle = '#51645A';
+  ctx2.font = '400 19px "Hanken Grotesk", system-ui, sans-serif';
+  shapLines.forEach((ln) => {
+    ctx2.fillText(ln, margin + 32, gy);
+    gy += 26;
+  });
+  gy += 12;
 
   ctx2.fillStyle = '#51645A';
-  ctx2.font = '700 18px "Hanken Grotesk", system-ui, sans-serif';
+  ctx2.font = '700 16px "Hanken Grotesk", system-ui, sans-serif';
   ctx2.fillText('OBSERVED SYMPTOMS', margin + 32, gy);
-  gy += 30;
+  gy += 26;
   ctx2.fillStyle = '#10281C';
-  ctx2.font = '400 22px "Hanken Grotesk", system-ui, sans-serif';
+  ctx2.font = '400 20px "Hanken Grotesk", system-ui, sans-serif';
   descLines.forEach((ln) => {
     ctx2.fillText(ln, margin + 32, gy);
-    gy += 30;
+    gy += 27;
   });
-  gy += 14;
+  gy += 10;
 
-  const actionBoxH = 44 + actionLines.length * 32;
+  if (fertRows.length > 0) {
+    ctx2.fillStyle = gradeEval.meta.hexColor;
+    ctx2.font = '700 16px "Hanken Grotesk", system-ui, sans-serif';
+    ctx2.fillText(`FERTILIZERS NEEDED FOR ${activeClass.label.toUpperCase()} (GRADE ${gradeEval.grade})`, margin + 32, gy);
+    gy += 18;
+    fertRows.forEach((fert) => {
+      drawRoundedRect(ctx2, margin + 32, gy, contentW - 64, 40, 10);
+      ctx2.fillStyle = '#F5F9F6';
+      ctx2.fill();
+      ctx2.strokeStyle = '#DCE8E0';
+      ctx2.lineWidth = 1;
+      ctx2.stroke();
+      ctx2.fillStyle = '#10281C';
+      ctx2.font = '700 18px "Hanken Grotesk", system-ui, sans-serif';
+      ctx2.fillText(fert.name, margin + 46, gy + 26);
+      ctx2.fillStyle = '#51645A';
+      ctx2.font = '500 16px "Hanken Grotesk", system-ui, sans-serif';
+      ctx2.textAlign = 'right';
+      ctx2.fillText(wrapLines(ctx2, `${fert.role} · ${fert.guidance}`, 780)[0], PAGE_W - margin - 46, gy + 25);
+      ctx2.textAlign = 'left';
+      gy += 46;
+    });
+    gy += 8;
+  }
+
+  const actionBoxH = 40 + actionLines.length * 28;
   drawRoundedRect(ctx2, margin + 32, gy, contentW - 64, actionBoxH, 14);
   ctx2.fillStyle = '#EEF7F1';
   ctx2.fill();
   ctx2.strokeStyle = '#B3DDC2';
   ctx2.stroke();
   ctx2.fillStyle = '#15613C';
-  ctx2.font = '700 18px "Hanken Grotesk", system-ui, sans-serif';
-  ctx2.fillText('RECOMMENDED INTERVENTION', margin + 52, gy + 32);
+  ctx2.font = '700 16px "Hanken Grotesk", system-ui, sans-serif';
+  ctx2.fillText('RECOMMENDED INTERVENTION', margin + 52, gy + 28);
   ctx2.fillStyle = '#10281C';
-  ctx2.font = '600 22px "Hanken Grotesk", system-ui, sans-serif';
+  ctx2.font = '600 20px "Hanken Grotesk", system-ui, sans-serif';
   actionLines.forEach((ln, idx) => {
-    ctx2.fillText(ln, margin + 52, gy + 64 + idx * 32);
+    ctx2.fillText(ln, margin + 52, gy + 56 + idx * 28);
   });
-  gy += actionBoxH + 34;
+  gy += actionBoxH + 28;
 
   ctx2.fillStyle = '#51645A';
-  ctx2.font = 'italic 20px "Hanken Grotesk", system-ui, sans-serif';
+  ctx2.font = 'italic 18px "Hanken Grotesk", system-ui, sans-serif';
   noteLines.forEach((ln) => {
     ctx2.fillText(ln, margin + 32, gy);
-    gy += 28;
+    gy += 26;
   });
 
-  y += guidanceH + 46;
+  y += guidanceH + 34;
 
   // Selected Land, Intensity & Commercial Fertilizer Schedule
   ctx2.fillStyle = '#10281C';
-  ctx2.font = '600 32px Fraunces, Georgia, serif';
+  ctx2.font = '600 30px Fraunces, Georgia, serif';
   ctx2.fillText('Selected Land & Fertilizer Order Plan', margin, y);
-  y += 26;
+  y += 22;
 
   if (planSnapshot) {
     // 4-metric context bar
-    drawRoundedRect(ctx2, margin, y, contentW, 114, 18);
+    drawRoundedRect(ctx2, margin, y, contentW, 108, 18);
     ctx2.fillStyle = '#F5F9F6';
     ctx2.fill();
     ctx2.strokeStyle = '#DCE8E0';
@@ -854,7 +1049,7 @@ export async function generateScanReportPdf(input: PdfReportInput): Promise<{ bl
 
     const pCols = [
       { label: 'LAND AREA', val: `${planSnapshot.areaValue} ${planSnapshot.unit} (${planSnapshot.areaHa.toFixed(2)} ha)` },
-      { label: 'DEFICIENCY INTENSITY', val: `${planSnapshot.intensity.toUpperCase()}${planSnapshot.intensity === planSnapshot.detectedIntensity ? ' (AI Suggested)' : ' (Custom)'}` },
+      { label: 'GRADE & INTENSITY', val: `Grade ${gradeEval.grade} · ${planSnapshot.intensity.toUpperCase()} (${gradeEval.meta.urgencyLabel})` },
       { label: 'EXTENSION DOSE (KG/HA)', val: `${planSnapshot.activeDose.n} N · ${planSnapshot.activeDose.p2o5} P₂O₅ · ${planSnapshot.activeDose.k2o} K₂O` },
       { label: 'SPLIT & DAP CREDIT', val: `${planSnapshot.schedule.basalPct}% Basal · −${planSnapshot.dapNitrogenCreditKg.toFixed(1)}kg N` },
     ];
@@ -864,18 +1059,18 @@ export async function generateScanReportPdf(input: PdfReportInput): Promise<{ bl
         ctx2.strokeStyle = '#DCE8E0';
         ctx2.beginPath();
         ctx2.moveTo(margin + i * metaColW, y + 18);
-        ctx2.lineTo(margin + i * metaColW, y + 96);
+        ctx2.lineTo(margin + i * metaColW, y + 90);
         ctx2.stroke();
       }
       ctx2.fillStyle = '#51645A';
-      ctx2.font = '700 16px "Hanken Grotesk", system-ui, sans-serif';
-      ctx2.fillText(pc.label, cx, y + 40);
+      ctx2.font = '700 15px "Hanken Grotesk", system-ui, sans-serif';
+      ctx2.fillText(pc.label, cx, y + 38);
       ctx2.fillStyle = '#10281C';
-      ctx2.font = '600 20px "Hanken Grotesk", system-ui, sans-serif';
-      ctx2.fillText(wrapLines(ctx2, pc.val, metaColW - 34)[0], cx, y + 78);
+      ctx2.font = '600 19px "Hanken Grotesk", system-ui, sans-serif';
+      ctx2.fillText(wrapLines(ctx2, pc.val, metaColW - 34)[0], cx, y + 74);
     });
 
-    y += 140;
+    y += 130;
 
     if ((planSnapshot.isHealthy || planSnapshot.isFungalDisease) && !planSnapshot.showMaintenancePlan) {
       drawRoundedRect(ctx2, margin, y, contentW, 130, 18);

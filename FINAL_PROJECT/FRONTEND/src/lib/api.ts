@@ -306,6 +306,33 @@ export function syncUserPlot(userId: string, plot: LandPlot) {
   return postJson(`/api/users/${encodeURIComponent(userId)}/plots`, { plot });
 }
 
+export function syncUpdateUserProfile(
+  userId: string,
+  patch: Partial<UserAccount>,
+  actor?: string,
+  actorRole?: UserRole,
+) {
+  return putJson(`/api/users/${encodeURIComponent(userId)}`, { patch, actor, actorRole });
+}
+
+export function syncCreateUser(user: UserAccount, actor?: string) {
+  return postJson('/api/users', { user, actor });
+}
+
+export function syncDeleteUser(userId: string) {
+  return fetch(`/api/users/${encodeURIComponent(userId)}`, { method: 'DELETE' }).catch(() => undefined);
+}
+
+export function syncUpdateUserPlot(userId: string, plot: LandPlot) {
+  return putJson(`/api/users/${encodeURIComponent(userId)}/plots/${encodeURIComponent(plot.id)}`, { plot });
+}
+
+export function syncDeleteUserPlot(userId: string, plotId: string) {
+  return fetch(`/api/users/${encodeURIComponent(userId)}/plots/${encodeURIComponent(plotId)}`, {
+    method: 'DELETE',
+  }).catch(() => undefined);
+}
+
 export function syncScanFeedback(
   scanId: string,
   payload: {

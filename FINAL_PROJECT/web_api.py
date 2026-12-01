@@ -576,6 +576,15 @@ def serve_api(
                     if k in raw:
                         if k == "settings":
                             base[k] = _merge_settings(base[k], raw[k])
+                        elif k == "users" and isinstance(raw[k], list):
+                            cleaned_users = []
+                            for u in raw[k]:
+                                if isinstance(u, dict):
+                                    cu = dict(u)
+                                    if isinstance(cu.get("contact"), str) and cu["contact"].endswith("@harita.farm"):
+                                        cu["contact"] = cu["contact"].replace("@harita.farm", "@fertileaf.ai")
+                                    cleaned_users.append(cu)
+                            base[k] = cleaned_users
                         else:
                             base[k] = raw[k]
                 return base
@@ -948,6 +957,41 @@ def serve_api(
                     self._send_json(201, {"user": copy.deepcopy(new_user)})
                 return
 
+            if path == "/api/users":
+                raw_user = payload.get("user") if isinstance(payload.get("user"), dict) else payload
+                name = str(raw_user.get("name") or "").strip()
+                contact = str(raw_user.get("contact") or "").strip()
+                if not name or not contact:
+                    self._send_json(400, {"error": "Name and contact are required."})
+                    return
+                with state_lock:
+                    new_user = {
+                        "id": str(raw_user.get("id") or f"usr-{uuid.uuid4().hex[:8]}"),
+                        "name": name,
+                        "contact": contact,
+                        "role": str(raw_user.get("role") or "farmer"),
+                        "status": str(raw_user.get("status") or "active"),
+                        "location": str(raw_user.get("location") or "India").strip() or "India",
+                        "crops": list(raw_user.get("crops") or ["rice"]),
+                        "plots": list(raw_user.get("plots") or []),
+                        "language": str(raw_user.get("language") or "EN"),
+                        "lastActive": str(raw_user.get("lastActive") or datetime.now().isoformat(timespec="seconds")),
+                        "joinedAt": str(raw_user.get("joinedAt") or datetime.now().date().isoformat()),
+                        "notes": str(raw_user.get("notes") or ""),
+                    }
+                    state["users"].insert(0, new_user)
+                    _append_audit(
+                        state,
+                        str(payload.get("actor") or "Admin"),
+                        "admin",
+                        "Created Account",
+                        new_user["name"],
+                        f"Added {new_user['role']} profile ({new_user['status']}).",
+                    )
+                    _save_state(state)
+                    self._send_json(201, {"user": copy.deepcopy(new_user)})
+                return
+
             if path.startswith("/api/users/") and path.endswith("/status"):
                 uid = path[len("/api/users/"):-len("/status")].strip("/")
                 status_val = payload.get("status")
@@ -1130,6 +1174,76 @@ def serve_api(
                     self._send_json(200, {"settings": copy.deepcopy(state["settings"])})
                 return
 
+            if path.startswith("/api/users/"):
+                rest = path[len("/api/users/"):].strip("/")
+                parts = rest.split("/")
+                if len(parts) == 3 and parts[1] == "plots":
+                    uid, plot_id = parts[0], parts[2]
+                    plot = payload.get("plot") if isinstance(payload.get("plot"), dict) else payload
+                    with state_lock:
+                        user = next((u for u in state["users"] if u["id"] == uid), None)
+                        if not user:
+                            self._send_json(404, {"error": "User not found."})
+                            return
+                        plots = user.setdefault("plots", [])
+                        idx = next((i for i, p in enumerate(plots) if p.get("id") == plot_id), None)
+                        if idx is not None:
+                            plots[idx] = {**plots[idx], **plot, "id": plot_id}
+                        else:
+                            plots.append({**plot, "id": plot_id})
+                        _save_state(state)
+                        self._send_json(200, {"user": copy.deepcopy(user)})
+                    return
+
+                if len(parts) == 1 and parts[0]:
+                    uid = parts[0]
+                    patch = payload.get("patch") if isinstance(payload.get("patch"), dict) else payload
+                    with state_lock:
+                        user = next((u for u in state["users"] if u["id"] == uid), None)
+                        if not user:
+                            self._send_json(404, {"error": "User not found."})
+                            return
+                        old_name = user.get("name", "")
+                        editable_fields = (
+                            "name",
+                            "contact",
+                            "location",
+                            "language",
+                            "crops",
+                            "plots",
+                            "notes",
+                            "role",
+                            "status",
+                        )
+                        for fk in editable_fields:
+                            if fk in patch and patch[fk] is not None:
+                                if fk in ("name", "contact", "location", "language"):
+                                    val = str(patch[fk]).strip()
+                                    if fk in ("name", "contact") and not val:
+                                        self._send_json(400, {"error": f"{fk.capitalize()} cannot be empty."})
+                                        return
+                                    user[fk] = val
+                                elif fk == "notes":
+                                    user[fk] = str(patch[fk])
+                                else:
+                                    user[fk] = patch[fk]
+                        new_name = user.get("name", "")
+                        if old_name and new_name and old_name != new_name:
+                            for sc in state.get("scans", []):
+                                if sc.get("farmerName") == old_name:
+                                    sc["farmerName"] = new_name
+                        _append_audit(
+                            state,
+                            str(payload.get("actor") or new_name or "System"),
+                            str(payload.get("actorRole") or user.get("role") or "farmer"),
+                            "Updated Profile",
+                            new_name or uid,
+                            f"Updated profile details ({user.get('role', 'farmer')} · {user.get('location', '')}).",
+                        )
+                        _save_state(state)
+                        self._send_json(200, {"user": copy.deepcopy(user)})
+                    return
+
             self._send_json(404, {"error": f"Unknown endpoint: {path}"})
 
         def do_DELETE(self) -> None:
@@ -1152,6 +1266,38 @@ def serve_api(
                     _save_state(state)
                     self._send_json(200, {"ok": True})
                 return
+
+            if path.startswith("/api/users/"):
+                rest = path[len("/api/users/"):].strip("/")
+                parts = rest.split("/")
+                if len(parts) == 3 and parts[1] == "plots":
+                    uid, plot_id = parts[0], parts[2]
+                    with state_lock:
+                        user = next((u for u in state["users"] if u["id"] == uid), None)
+                        if not user:
+                            self._send_json(404, {"error": "User not found."})
+                            return
+                        user["plots"] = [p for p in user.get("plots", []) if p.get("id") != plot_id]
+                        _save_state(state)
+                        self._send_json(200, {"user": copy.deepcopy(user)})
+                    return
+
+                if len(parts) == 1 and parts[0]:
+                    uid = parts[0]
+                    with state_lock:
+                        found = next((u for u in state["users"] if u["id"] == uid), None)
+                        state["users"] = [u for u in state["users"] if u["id"] != uid]
+                        _append_audit(
+                            state,
+                            "Admin",
+                            "admin",
+                            "Removed Account",
+                            found.get("name", uid) if found else uid,
+                            "Deleted user profile from directory.",
+                        )
+                        _save_state(state)
+                        self._send_json(200, {"ok": True})
+                    return
 
             self._send_json(404, {"error": f"Unknown endpoint: {path}"})
 

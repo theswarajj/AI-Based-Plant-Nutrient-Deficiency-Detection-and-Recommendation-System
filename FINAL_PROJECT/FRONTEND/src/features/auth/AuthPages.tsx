@@ -16,20 +16,33 @@ export function LoginPage() {
   const navigate = useNavigate();
   const initialRole = (params.get('role') === 'admin' ? 'admin' : 'farmer') as UserRole;
 
+  const users = useAppStore((s) => s.users);
+  const loginById = useAppStore((s) => s.loginById);
+  const loginWithCredentials = useAppStore((s) => s.loginWithCredentials);
+
+  const demoFarmer =
+    users.find((u) => u.id === 'usr-farmer-1') ||
+    users.find((u) => u.role === 'farmer' && u.status === 'active') ||
+    users.find((u) => u.role === 'farmer');
+  const demoAdmin =
+    users.find((u) => u.id === 'usr-admin-1') ||
+    users.find((u) => u.role === 'admin' && u.status === 'active') ||
+    users.find((u) => u.role === 'admin');
+
+  const defaultFarmerContact = demoFarmer?.contact || 'arjun.nair@fertileaf.ai';
+  const defaultAdminContact = demoAdmin?.contact || 'admin@fertileaf.ai';
+
   const [roleTab, setRoleTab] = useState<UserRole>(initialRole);
   const [contact, setContact] = useState(
-    initialRole === 'admin' ? 'admin@fertileaf.ai' : 'arjun.nair@fertileaf.ai',
+    initialRole === 'admin' ? defaultAdminContact : defaultFarmerContact,
   );
   const [password, setPassword] = useState('••••••••');
   const [error, setError] = useState<string | null>(null);
 
-  const loginById = useAppStore((s) => s.loginById);
-  const loginWithCredentials = useAppStore((s) => s.loginWithCredentials);
-
   const handleRoleSwitch = (next: UserRole) => {
     setRoleTab(next);
     setError(null);
-    setContact(next === 'admin' ? 'admin@fertileaf.ai' : 'arjun.nair@fertileaf.ai');
+    setContact(next === 'admin' ? defaultAdminContact : defaultFarmerContact);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -53,9 +66,16 @@ export function LoginPage() {
   };
 
   const handleDemoLogin = (role: UserRole) => {
-    const id = role === 'admin' ? 'usr-admin-1' : 'usr-farmer-1';
+    const targetUser = role === 'admin' ? demoAdmin : demoFarmer;
+    const id = targetUser?.id || (role === 'admin' ? 'usr-admin-1' : 'usr-farmer-1');
     loginById(id);
-    toast.success(role === 'admin' ? 'Signed in to Admin Console' : 'Signed in to Farmer Workbench');
+    toast.success(
+      targetUser
+        ? `Signed in as ${targetUser.name}`
+        : role === 'admin'
+          ? 'Signed in to Admin Console'
+          : 'Signed in to Farmer Workbench',
+    );
     navigate(role === 'admin' ? '/admin' : '/app');
   };
 
@@ -189,7 +209,9 @@ export function LoginPage() {
               >
                 <div>
                   <div className="text-xs font-semibold text-ink">Demo Farmer Login</div>
-                  <div className="text-[11px] text-muted">Arjun Nair · Active</div>
+                  <div className="text-[11px] text-muted capitalize">
+                    {demoFarmer ? `${demoFarmer.name} · ${demoFarmer.status}` : 'Farmer Demo'}
+                  </div>
                 </div>
                 <UserCheck className="h-4 w-4 text-leaf-600 opacity-75 group-hover:opacity-100 transition-opacity" />
               </button>
@@ -200,7 +222,7 @@ export function LoginPage() {
               >
                 <div>
                   <div className="text-xs font-semibold text-ink">Demo Admin Login</div>
-                  <div className="text-[11px] text-muted">Dr. Jyothika Menon</div>
+                  <div className="text-[11px] text-muted">{demoAdmin?.name || 'Admin Demo'}</div>
                 </div>
                 <ShieldCheck className="h-4 w-4 text-leaf-600 opacity-75 group-hover:opacity-100 transition-opacity" />
               </button>

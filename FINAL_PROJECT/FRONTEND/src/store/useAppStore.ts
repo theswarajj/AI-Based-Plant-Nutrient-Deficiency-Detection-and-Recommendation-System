@@ -18,12 +18,17 @@ import { CROP_BY_KEY } from '@/config/crops';
 import { INITIAL_AUDIT, INITIAL_PRODUCTS, INITIAL_SCANS, INITIAL_USERS } from '@/data/mockData';
 import {
   syncAudit,
+  syncCreateUser,
   syncDeleteProduct,
+  syncDeleteUser,
+  syncDeleteUserPlot,
   syncLogin,
   syncRecommendation,
   syncRegister,
   syncScanFeedback,
   syncSettings,
+  syncUpdateUserPlot,
+  syncUpdateUserProfile,
   syncUpsertProduct,
   syncUserPlot,
   syncUserRole,
@@ -32,6 +37,13 @@ import {
   type BackendHealth,
   type BootstrapPayload,
 } from '@/lib/api';
+
+export type UserProfilePatch = Partial<
+  Pick<
+    UserAccount,
+    'name' | 'contact' | 'location' | 'language' | 'crops' | 'plots' | 'notes' | 'role' | 'status'
+  >
+>;
 
 export const DEFAULT_PDF_SETTINGS: PdfReportSettings = {
   brandName: 'Fertileaf AI',
@@ -196,7 +208,12 @@ interface AppState {
   addScan: (scan: ScanResult) => void;
   submitFeedback: (scanId: string, verdict: 'confirmed' | 'corrected', correctedLabel?: string, note?: string) => void;
   addPlotToUser: (userId: string, plot: LandPlot) => void;
+  updateUserPlot: (userId: string, plot: LandPlot) => void;
+  deleteUserPlot: (userId: string, plotId: string) => void;
 
+  updateUserProfile: (userId: string, patch: UserProfilePatch) => void;
+  createUserAccount: (input: Omit<UserAccount, 'id' | 'lastActive' | 'joinedAt'>) => UserAccount;
+  deleteUserAccount: (userId: string) => void;
   updateUserStatus: (userId: string, status: AccountStatus, reason?: string) => void;
   updateUserRole: (userId: string, role: UserRole) => void;
 
@@ -331,7 +348,12 @@ export const useAppStore = create<AppState>()(
           ];
           updates.hydratedFromBackend = true;
           updates.scans = mergedScans;
-          if (payload.state?.users?.length) updates.users = payload.state.users;
+          if (payload.state?.users?.length) {
+            updates.users = payload.state.users.map((u) => ({
+              ...u,
+              contact: u.contact.replace(/@harita\.farm$/i, '@fertileaf.ai'),
+            }));
+          }
           if (payload.state?.products?.length) updates.products = payload.state.products;
           if (payload.state?.recommendations) updates.recommendations = payload.state.recommendations;
           if (payload.state?.auditLog?.length) updates.auditLog = payload.state.auditLog;
@@ -482,6 +504,117 @@ export const useAppStore = create<AppState>()(
         }
       },
 
+      updateUserPlot: (userId, plot) => {
+        set((s) => ({
+          users: s.users.map((u) =>
+            u.id === userId
+              ? { ...u, plots: u.plots.map((p) => (p.id === plot.id ? plot : p)) }
+              : u,
+          ),
+        }));
+        if (get().backendHealth.connected) {
+          void syncUpdateUserPlot(userId, plot);
+        }
+      },
+
+      deleteUserPlot: (userId, plotId) => {
+        set((s) => ({
+          users: s.users.map((u) =>
+            u.id === userId ? { ...u, plots: u.plots.filter((p) => p.id !== plotId) } : u,
+          ),
+        }));
+        if (get().backendHealth.connected) {
+          void syncDeleteUserPlot(userId, plotId);
+        }
+      },
+
+      updateUserProfile: (userId, patch) => {
+        const target = get().users.find((u) => u.id === userId);
+        if (!target) return;
+        const actor = get().users.find((u) => u.id === get().currentUserId);
+
+        const nextName = patch.name !== undefined ? patch.name.trim() : target.name;
+        const nextContact = patch.contact !== undefined ? patch.contact.trim() : target.contact;
+        const nextLocation = patch.location !== undefined ? patch.location.trim() : target.location;
+        const nextLanguage = patch.language !== undefined ? patch.language.trim() : target.language;
+        if (!nextName || !nextContact) return;
+
+        const cleanPatch: UserProfilePatch = {
+          ...patch,
+          ...(patch.name !== undefined ? { name: nextName } : {}),
+          ...(patch.contact !== undefined ? { contact: nextContact } : {}),
+          ...(patch.location !== undefined ? { location: nextLocation || target.location } : {}),
+          ...(patch.language !== undefined ? { language: nextLanguage || target.language } : {}),
+        };
+
+        const renamed = target.name !== nextName;
+
+        set((s) => ({
+          users: s.users.map((u) => (u.id === userId ? { ...u, ...cleanPatch } : u)),
+          scans: renamed
+            ? s.scans.map((sc) =>
+                sc.farmerName === target.name ? { ...sc, farmerName: nextName } : sc,
+              )
+            : s.scans,
+          ...(userId === s.currentUserId && cleanPatch.language
+            ? { language: cleanPatch.language }
+            : {}),
+        }));
+
+        get().addAudit(
+          'Updated Profile',
+          nextName,
+          `Updated profile fields for ${cleanPatch.role ?? target.role} (${nextLocation || target.location}).`,
+        );
+
+        if (get().backendHealth.connected) {
+          void syncUpdateUserProfile(userId, cleanPatch, actor?.name || nextName, actor?.role || target.role);
+        }
+      },
+
+      createUserAccount: (input) => {
+        const actor = get().users.find((u) => u.id === get().currentUserId);
+        const now = new Date().toISOString();
+        const newUser: UserAccount = {
+          ...input,
+          id: `usr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          name: input.name.trim(),
+          contact: input.contact.trim(),
+          location: input.location.trim() || 'India',
+          crops: input.crops.length ? input.crops : ['rice'],
+          plots: input.plots || [],
+          language: input.language || 'EN',
+          lastActive: now,
+          joinedAt: now.slice(0, 10),
+        };
+        set((s) => ({
+          users: [newUser, ...s.users],
+        }));
+        get().addAudit(
+          'Created Account',
+          newUser.name,
+          `Created ${newUser.role} profile (${newUser.status}).`,
+        );
+        if (get().backendHealth.connected) {
+          void syncCreateUser(newUser, actor?.name);
+        }
+        return newUser;
+      },
+
+      deleteUserAccount: (userId) => {
+        if (userId === get().currentUserId) return;
+        const target = get().users.find((u) => u.id === userId);
+        if (!target) return;
+        set((s) => ({
+          users: s.users.filter((u) => u.id !== userId),
+          impersonateUserId: s.impersonateUserId === userId ? null : s.impersonateUserId,
+        }));
+        get().addAudit('Removed Account', target.name, `Removed ${target.role} profile from directory.`);
+        if (get().backendHealth.connected) {
+          void syncDeleteUser(userId);
+        }
+      },
+
       updateUserStatus: (userId, status, reason) => {
         const target = get().users.find((u) => u.id === userId);
         const actor = get().users.find((u) => u.id === get().currentUserId);
@@ -564,7 +697,7 @@ export const useAppStore = create<AppState>()(
           timestamp: new Date().toISOString(),
         };
         set((s) => ({ auditLog: [entry, ...s.auditLog].slice(0, 120) }));
-        if (get().backendHealth.connected && !['Signed In', 'Registered Account', 'Approved Account', 'Suspended Account', 'Updated Status', 'Changed Role', 'Saved Product', 'Removed Product', 'Updated Recommendation', 'Submitted Field Feedback'].includes(action)) {
+        if (get().backendHealth.connected && !['Signed In', 'Registered Account', 'Created Account', 'Removed Account', 'Updated Profile', 'Approved Account', 'Suspended Account', 'Updated Status', 'Changed Role', 'Saved Product', 'Removed Product', 'Updated Recommendation', 'Submitted Field Feedback'].includes(action)) {
           void syncAudit({
             actor: entry.actor,
             actorRole: entry.actorRole,

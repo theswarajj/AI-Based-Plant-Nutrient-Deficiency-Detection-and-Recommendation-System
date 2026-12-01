@@ -22,9 +22,10 @@ export function FertilizerCalculatorPage() {
   const defaultUnit = useAppStore((s) => s.defaultUnit);
   const products = useAppStore((s) => s.products);
   const currentUserId = useAppStore((s) => s.currentUserId);
+  const impersonateUserId = useAppStore((s) => s.impersonateUserId);
   const users = useAppStore((s) => s.users);
 
-  const activeUser = users.find((u) => u.id === currentUserId);
+  const activeUser = users.find((u) => u.id === (impersonateUserId || currentUserId));
   const initCrop = (params.get('crop') as CropKey) || 'tomato';
   const [crop, setCrop] = useState<CropKey>(CROP_BY_KEY[initCrop] ? initCrop : 'tomato');
   const cropCfg = CROP_BY_KEY[crop];

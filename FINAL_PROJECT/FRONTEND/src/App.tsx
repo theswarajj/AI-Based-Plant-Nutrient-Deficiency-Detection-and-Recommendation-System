@@ -23,6 +23,7 @@ import { ProfilePage } from '@/features/farmer/ProfilePage';
 import { AdminLayout } from '@/features/layouts/AdminLayout';
 import { AdminOverviewPage } from '@/features/admin/AdminOverviewPage';
 import { AdminApprovalsPage } from '@/features/admin/AdminApprovalsPage';
+import { AdminProfilePage } from '@/features/admin/AdminProfilePage';
 import { AdminUsersPage } from '@/features/admin/AdminUsersPage';
 import { AdminWorkbenchPage } from '@/features/admin/AdminWorkbenchPage';
 import { AdminCataloguePage } from '@/features/admin/AdminCataloguePage';
@@ -136,6 +137,7 @@ export function App() {
               <Route index element={<AdminOverviewPage />} />
               <Route path="approvals" element={<AdminApprovalsPage />} />
               <Route path="users" element={<AdminUsersPage />} />
+              <Route path="profile" element={<AdminProfilePage />} />
               <Route path="workbench" element={<AdminWorkbenchPage />} />
               <Route path="catalogue" element={<AdminCataloguePage />} />
               <Route path="audit" element={<AdminAuditPage />} />

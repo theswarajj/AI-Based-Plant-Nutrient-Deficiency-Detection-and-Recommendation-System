@@ -13,5 +13,5 @@ No warning — this prediction looks reliable.
 Recommendation (Potassium):
   Region: Leaf tips and margins of older leaves
   Action: Apply MOP (KCl) at 40-60 kg K₂O/ha. Split: 50 % basal + 50 % at panicle initiation.
-Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\FINAL_PROJECT\OUTPUT\rice\IMG_3785_dashboard.png
-Processed in 3.72s
+Dashboard: C:\Users\swrjk\OneDrive\Desktop\jyothika\AI-Based Plant Nutrient Deficiency Detection and Recommendation System\final_project\OUTPUT\rice\IMG_3785_dashboard.png
+Processed in 4.93s

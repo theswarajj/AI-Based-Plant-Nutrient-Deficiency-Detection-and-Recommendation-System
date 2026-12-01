@@ -1,0 +1,23 @@
+# Normalize line endings across Windows / macOS / Linux
+* text=auto eol=lf
+
+# Python scripts
+*.py text eol=lf
+
+# TypeScript / React / Web files
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.pdf binary
